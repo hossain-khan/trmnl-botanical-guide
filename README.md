@@ -30,7 +30,7 @@ trmnl-botanical-guide/
 
 ## API Endpoints (`https://botany.trmnl.us`)
 
-- `GET /health` — Service health check (`{"ok":true,"service":"botanical-trmnl-worker"}`)
+- `GET /health` — Service health check (`{"ok":true,"service":"botanical-trmnl-worker","version":"1.0.0"}`)
 - `GET /v1/botanical/daily` — Normalized specimen payload for TRMNL polling:
   - `mode`: `classic` (default) | `local`
   - `category`: `all` (default) | `botanical` | `fungi`

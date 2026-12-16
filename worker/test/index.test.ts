@@ -11,7 +11,8 @@ describe("botanical worker routes", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       ok: true,
-      service: "botanical-trmnl-worker"
+      service: "botanical-trmnl-worker",
+      version: "1.0.0"
     });
   });
 

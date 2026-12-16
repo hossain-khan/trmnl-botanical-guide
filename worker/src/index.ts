@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import pkg from "../package.json";
 import { withEdgeCache } from "./middleware/cache.js";
 import { clampDimension } from "./services/artwork.js";
 import { getClassicSpecimen, getDayIndex, getUtcDateIso } from "./services/classic.js";
@@ -24,7 +25,8 @@ function parseTtl(raw: string | undefined, fallback: number): number {
 app.get("/health", (c) => {
   return c.json({
     ok: true,
-    service: "botanical-trmnl-worker"
+    service: "botanical-trmnl-worker",
+    version: pkg.version
   });
 });
 
