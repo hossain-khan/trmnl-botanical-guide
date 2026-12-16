@@ -1,0 +1,75 @@
+{% comment %}
+  ============================================================================
+  HALF_VERTICAL.LIQUID - Half-size Vertical Column (400x480)
+  ============================================================================
+  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
+  Mashup Slot: Left or right half of a 1Lx1R side-by-side mashup
+  Usable Content Height: ~368px on OG (narrow 400px width, tall vertical column)
+
+  View Adaptation Strategy (Section 15 of Template Guide):
+  - Narrow width (400px), tall height (~368px).
+  - Stack content vertically from top to bottom (`layout--col`).
+  - Keep column counts low (`grid--cols-1` or `grid--cols-3` for compact numbers).
+  ============================================================================
+{% endcomment %}
+
+<div class="layout layout--col gap--small lg:gap--medium">
+  {% if has_data %}
+  {% assign hero_val = value | default: "42" | append: "" %}
+  {% assign hero_len = hero_val | size %}
+
+  {% comment %} Primary content area - stacked vertically {% endcomment %}
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
+    {% render "status_badge", status: status, message: status_label %}
+    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xxlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--xlarge md:value--xxlarge lg:value--mega{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+      {{ hero_val }}
+    </span>
+    <span class="title title--small md:title--base lg:title--large">
+      {{ title | default: "Example Value" }}
+    </span>
+    <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
+      {{ status_description | default: "Everything is configured and running." }}
+    </span>
+  </div>
+
+  {% if show_details %}
+  <div class="divider"></div>
+
+  {% comment %} Compact 3-column summary row at the bottom of the column (stacks on portrait) {% endcomment %}
+  {% assign d1_str = detail_1 | default: "—" | append: "" %}
+  {% assign d2_str = detail_2 | default: "—" | append: "" %}
+  {% assign d3_str = detail_3 | default: "—" | append: "" %}
+  {% assign d1_len = d1_str | size %}
+  {% assign d2_len = d2_str | size %}
+  {% assign d3_len = d3_str | size %}
+  <div class="grid grid--cols-3 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--xsmall lg:gap--small w--full w--min-0">
+    <div class="item w--min-0">
+      <div class="meta"></div>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d1_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d1_str }}</span>
+        <span class="label label--small lg:label--base">M1</span>
+      </div>
+    </div>
+    <div class="item w--min-0">
+      <div class="meta"></div>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d2_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d2_str }}</span>
+        <span class="label label--small lg:label--base">M2</span>
+      </div>
+    </div>
+    <div class="item w--min-0">
+      <div class="meta"></div>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d3_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d3_str }}</span>
+        <span class="label label--small lg:label--base">M3</span>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% else %}
+    {% render "error_state", size: "half_vertical" %}
+  {% endif %}
+</div>
+
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}

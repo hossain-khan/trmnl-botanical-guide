@@ -1,0 +1,12 @@
+{
+  "has_data": true,
+  "title": "Example Value",
+  "value": 42,
+  "status": "success",
+  "status_label": "Online",
+  "status_description": "All systems operational and reporting on schedule.",
+  "metadata": "Updated 2m ago",
+  "detail_1": "100",
+  "detail_2": "50",
+  "detail_3": "75"
+}
