@@ -2,6 +2,10 @@ name = "trmnl-botanical-guide"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
+routes = [
+  { pattern = "botany.trmnl.us", custom_domain = true }
+]
+
 [vars]
 ARTWORK_SERVICE_URL = ""
 DEFAULT_CACHE_TTL_CLASSIC = "86400"
