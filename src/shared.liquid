@@ -1,5 +1,6 @@
 {% comment %}
   SHARED.LIQUID - Botanical & Fungi Field Guide (TRMNL Framework 3.4)
+  Variation C — Adaptive Field Dashboard
 {% endcomment %}
 
 {% assign raw_show_qr = trmnl.plugin_settings.custom_fields_values.show_qr %}
@@ -17,11 +18,10 @@
 {% endif %}
 
 {% assign resolved_title = trmnl.plugin_settings.instance_name | default: "FIELD GUIDE" %}
-{% if plate_number and plate_number != "" %}
-  {% assign resolved_instance = plate_number | append: " • " | append: mode_label %}
-{% else %}
-  {% assign resolved_instance = date | default: mode_label %}
-{% endif %}
+{% comment %}
+  Short, stable instance text; never carries stale plate data in the empty state.
+{% endcomment %}
+{% assign resolved_instance = mode_label %}
 
 {%- capture svg_logo -%}
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,7 +52,7 @@
 <div class="flex flex--col flex--center gap--small h--full text--center">
   <span class="label label--inverted">SETUP</span>
   <span class="title title--small lg:title--base">Specimen Unavailable</span>
-  <span class="description" data-clamp="2">{{ message | default: "Check your plugin settings to begin." }}</span>
+  <span class="description" data-clamp="2">{{ message | default: "Check plugin settings to begin." }}</span>
 </div>
 {% else %}
 <div class="flex flex--col flex--center gap--xsmall h--full text--center">
@@ -62,22 +62,36 @@
 {% endif %}
 {% endtemplate %}
 
-{% template specimen_fact %}
-<div class="item w--min-0">
-  <div class="meta"></div>
-  <div class="content w--full w--max-full w--min-0">
-    <span class="label label--small label--gray 1bit:text--black">{{ label }}</span>
-    <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ value | default: "—" | escape }}</span>
-  </div>
+{% template fact_tile %}
+<div class="outline p--1 w--full w--max-full w--min-0">
+  <span class="label label--small label--gray 1bit:text--black w--full w--min-0">{{ label }}</span>
+  <span class="description w--full w--max-full w--min-0" data-clamp="1">{{ value | default: "—" | escape }}</span>
+</div>
+{% endtemplate %}
+
+{% template fact_tile_compact %}
+<div class="outline px--1 w--full w--max-full w--min-0">
+  <span class="label label--small label--gray 1bit:text--black w--full w--min-0">{{ label }}</span>
+  <span class="description w--full w--max-full w--min-0" data-clamp="1">{{ value | default: "—" | escape }}</span>
 </div>
 {% endtemplate %}
 
 {% template qr_badge %}
-<div class="outline p--1 flex flex--row flex--center-y gap--xsmall">
-  {{ url | qr_code: 2 }}
+<div class="outline p--1 flex flex--row flex--center-y gap--xsmall w--min-0">
+  <div class="w--[10cqw] w--min-0">
+    {{ url | qr_code: 2 }}
+  </div>
   <div class="flex flex--col gap--none">
     <span class="label label--small 1bit:text--black">FIELD</span>
     <span class="label label--small 1bit:text--black">ENTRY</span>
+  </div>
+</div>
+{% endtemplate %}
+
+{% template qr_compact %}
+<div class="flex flex--col flex--center gap--none w--full w--min-0">
+  <div class="w--[42px] lg:w--[52px] w--min-0">
+    {{ url | qr_code: 2 }}
   </div>
 </div>
 {% endtemplate %}
