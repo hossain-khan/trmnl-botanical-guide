@@ -255,6 +255,29 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
         expected_text: "Meadow Crane's-bill"
       },
       {
+        id: 'missing_image',
+        label: 'Missing image with complete specimen metadata',
+        payload: {
+          'has_data' => true,
+          'common_name' => 'Ginkgo',
+          'latin_name' => 'Ginkgo biloba',
+          'kingdom_label' => 'BOTANICAL • FLORA',
+          'plate_number' => 'PLATE NO. VII',
+          'family' => 'Ginkgoaceae',
+          'region' => 'East Asia',
+          'habitat' => 'Temperate forests',
+          'season' => 'Autumn',
+          'note' => 'Living fossil',
+          'field_notes' => 'Distinctive fan-shaped leaves turning golden yellow in autumn.',
+          'image_url' => nil,
+          'source_name' => 'Wikimedia Commons / Wikipedia',
+          'source_url' => 'https://en.wikipedia.org/wiki/Ginkgo_biloba',
+          'date' => '2026-12-16'
+        },
+        fields: {},
+        expected_text: 'Ginkgo'
+      },
+      {
         id: 'sparse',
         label: 'Sparse fields with no image or optional metadata',
         payload: {
@@ -298,6 +321,10 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
+                if %w[missing_image sparse].include?(scenario[:id])
+                  expect(screen).to have_css('img[alt="Specimen image unavailable"]')
+                  expect(screen).to have_text('IMAGE UNAVAILABLE')
+                end
                 expect(screen).to have_no_cut_text
                 expect(screen).to have_no_overflow
                 expect(screen).to have_no_problems

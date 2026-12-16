@@ -31,6 +31,18 @@
 {%- endcapture -%}
 {% assign plugin_icon_data_uri = svg_logo | base64_encode | prepend: "data:image/svg+xml;base64," %}
 
+{%- capture placeholder_svg -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="currentColor">
+  <path d="m496 432q0-16 16-16t16 16v528q0 16-16 16t-16-16z"/>
+  <path d="m484 608h56q12 0 12 12t-12 12h-56q-12 0-12-12t12-12zm0 176h56q12 0 12 12t-12 12h-56q-12 0-12-12t12-12z"/>
+  <path d="m500 432v-272h24v272zm0-72q-92-48-140-120l20-16q48 72 144 112zm0-72q-56-64-80-128l24-8q24 64 80 112zm0 72q100-44 156-108l20 16q-60 68-152 116zm0-80q52-60 80-96l20 12q-28 48-76 108zm-140 56 156 60-8 24-156-60zm304 28-148 68-8-24 148-68z"/>
+  <path d="m512 48c-44 40-40 96 0 128 40-32 44-88 0-128zm-116 32c-8 60 4 104 36 128 24-52 8-96-36-128zm-96 72c4 60 36 100 80 112 12-44-20-88-80-112zm328-48c-48 32-68 80-52 128 40-28 64-72 52-128zm100 80c-60 16-100 60-96 108 52-12 88-52 96-108zm-460 100c24 60 76 92 128 88-12-52-60-84-128-88zm488 32c-68 0-116 32-132 80 56 8 108-24 132-80z"/>
+  <path d="m464 956c-48-192-216-372-368-460 184 20 344 168 380 428q8 40-12 32z"/>
+  <path d="m560 956c52-252 212-440 368-540-192 40-348 236-380 508q-8 40 12 32z"/>
+</svg>
+{%- endcapture -%}
+{% assign placeholder_icon_data_uri = placeholder_svg | base64_encode | prepend: "data:image/svg+xml;base64," %}
+
 {% template error_state %}
 {% if size == 'full' %}
 <div class="flex flex--col flex--center gap--medium h--full text--center">
@@ -76,6 +88,17 @@
       data-clamp-portrait="{{ fact_lines_portrait }}">{{ value | default: "—" | escape }}</span>
   </div>
 </div>
+{% endtemplate %}
+
+{% template specimen_image %}
+{% if image_url and image_url != "" %}
+<img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
+{% else %}
+<div class="flex flex--col flex--center gap--xsmall h--full w--full w--min-0">
+  <img class="image image--adaptive w--24 h--24 lg:w--32 lg:h--32 portrait:w--20 portrait:h--20 md:portrait:w--20 md:portrait:h--20 lg:portrait:w--24 lg:portrait:h--24" src="{{ placeholder_icon }}" alt="Specimen image unavailable">
+  <span class="label label--small label--gray 1bit:text--black text--center">IMAGE UNAVAILABLE</span>
+</div>
+{% endif %}
 {% endtemplate %}
 
 {% template qr_badge %}

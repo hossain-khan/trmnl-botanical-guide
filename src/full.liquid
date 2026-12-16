@@ -2,9 +2,7 @@
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
     <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[42cqh] md:portrait:h--[42cqh] lg:portrait:h--[42cqh] w--full w--min-0 flex flex--center p--1 lg:p--2">
-      {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
-      {% endif %}
+      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri %}
     </div>
 
     <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[49cqh] md:portrait:h--[49cqh] lg:portrait:h--[49cqh] flex flex--col gap--small p--2 lg:p--4 w--full w--max-full w--min-0">
