@@ -63,11 +63,17 @@
 {% endtemplate %}
 
 {% template specimen_fact %}
+{% assign fact_lines = lines | default: 1 %}
+{% assign fact_lines_lg = lines_lg | default: fact_lines %}
+{% assign fact_lines_portrait = lines_portrait | default: fact_lines %}
 <div class="item w--min-0">
   <div class="meta"></div>
   <div class="content w--full w--max-full w--min-0 pb--1">
     <span class="label label--small label--gray 1bit:text--black">{{ label }}</span>
-    <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ value | default: "—" | escape }}</span>
+    <span class="description lg:description--base w--full w--max-full w--min-0"
+      data-clamp="{{ fact_lines }}"
+      data-clamp-lg="{{ fact_lines_lg }}"
+      data-clamp-portrait="{{ fact_lines_portrait }}">{{ value | default: "—" | escape }}</span>
   </div>
 </div>
 {% endtemplate %}
@@ -77,7 +83,7 @@
   <div class="w--[10cqw] w--min-0">
     {{ url | qr_code: 2 }}
   </div>
-  <div class="flex flex--col gap--none">
+  <div class="flex flex--col gap--none no-shrink">
     <span class="label label--small 1bit:text--black">FIELD</span>
     <span class="label label--small 1bit:text--black">ENTRY</span>
   </div>

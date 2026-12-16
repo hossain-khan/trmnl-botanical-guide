@@ -1,13 +1,13 @@
 <div class="layout layout--row gap--none">
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
-    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[24cqh] md:portrait:h--[24cqh] lg:portrait:h--[26cqh] w--full w--min-0 flex flex--center p--1">
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[36cqh] md:portrait:h--[36cqh] lg:portrait:h--[36cqh] w--full w--min-0 flex flex--center p--1">
       {% if image_url and image_url != "" %}
       <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
-    <div class="col--span-6 portrait:col--span-12 flex flex--col flex--center gap--xsmall h--full portrait:h--auto w--full w--max-full w--min-0 p--1 lg:p--2">
+    <div class="col--span-6 portrait:col--span-12 flex flex--col flex--center gap--xsmall h--full portrait:h--[64cqh] md:portrait:h--[64cqh] lg:portrait:h--[64cqh] w--full w--max-full w--min-0 p--1 lg:p--2">
       <div class="flex flex--row flex--wrap flex--center-y gap--xsmall w--full w--min-0">
         <span class="label label--small label--inverted" data-clamp="1">
           {{ kingdom_label | default: "BOTANICAL" | escape }}
@@ -17,18 +17,18 @@
         {% endif %}
       </div>
 
-      <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
+      <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2" data-clamp-portrait="3">
         {{ common_name | escape }}
       </span>
       {% if latin_name and latin_name != "" %}
-      <span class="description w--full w--max-full w--min-0" data-clamp="1">
+      <span class="description w--full w--max-full w--min-0" data-clamp="1" data-clamp-portrait="2">
         <em>{{ latin_name | escape }}</em>
       </span>
       {% endif %}
 
       <div class="border--h-10 w--full"></div>
 
-      {% render "specimen_fact", label: "FAMILY", value: family %}
+      {% render "specimen_fact", label: "FAMILY", value: family, lines: 1, lines_lg: 1, lines_portrait: 2 %}
     </div>
   </div>
   {% else %}
