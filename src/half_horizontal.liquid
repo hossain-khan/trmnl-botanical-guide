@@ -1,37 +1,41 @@
 <div class="layout layout--row gap--medium">
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium h--full w--full w--min-0">
-    <div class="col--span-3 portrait:col--span-12 flex flex--center h--full w--full w--min-0">
+    <div class="col--span-3 portrait:col--span-12 outline p--1 lg:p--2 flex flex--center h--full w--full w--min-0">
       {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--[20cqh] lg:h--[26cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      <img class="image image-dither image--contain w--full h--[38cqh] lg:h--[44cqh] portrait:h--[18cqh] md:portrait:h--[18cqh] lg:portrait:h--[20cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
     <div class="col--span-9 portrait:col--span-12 flex flex--row flex--between flex--center-y gap--medium h--full w--full w--min-0">
-      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+      <div class="flex flex--col flex--between gap--xsmall h--full w--full w--max-full w--min-0">
         <div class="flex flex--row flex--center-y gap--small w--min-0">
           <span class="label label--small label--inverted">{{ kingdom_label | default: "BOTANICAL" | escape }}</span>
-          {% if plate_number and plate_number != "" %}
-          <span class="label label--small 1bit:text--black">{{ plate_number | escape }}</span>
+          {% if season and season != "" %}
+          <span class="label label--small label--outline">{{ season | escape }}</span>
           {% endif %}
         </div>
-        <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="1">
+
+        <span class="title title--large portrait:title--base lg:title--xlarge w--full w--max-full w--min-0" data-clamp="2">
           {{ common_name | escape }}
         </span>
         {% if latin_name and latin_name != "" %}
-        <span class="description w--full w--max-full w--min-0" data-clamp="1">
+        <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="1">
           <em>{{ latin_name | escape }}</em>
         </span>
         {% endif %}
-        <span class="label label--small 1bit:text--black w--full w--max-full w--min-0 text--left" data-clamp="1">
-          {{ family | default: "—" | escape }} • {{ season | default: "—" | escape }} • {{ region | default: "—" | escape }}
-        </span>
+
+        <div class="border--h w--full"></div>
+
+        <div class="grid grid--cols-3 gap--small w--full w--min-0">
+          {% render "specimen_fact", label: "FAMILY", value: family %}
+          {% render "specimen_fact", label: "REGION", value: region %}
+          {% render "specimen_fact", label: "NOTE", value: note %}
+        </div>
       </div>
 
       {% if show_qr and source_url and source_url != "" %}
-      <div class="flex flex--center">
-        {{ source_url | qr_code: 2 }}
-      </div>
+        {% render "qr_badge", url: source_url %}
       {% endif %}
     </div>
   </div>

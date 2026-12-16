@@ -9,8 +9,19 @@
   {% assign show_qr = true %}
 {% endif %}
 
+{% assign raw_mode = trmnl.plugin_settings.custom_fields_values.mode | default: mode | default: "classic" %}
+{% if raw_mode == "local" %}
+  {% assign mode_label = "LOCAL SIGHTINGS" %}
+{% else %}
+  {% assign mode_label = "CLASSIC ARCHIVE" %}
+{% endif %}
+
 {% assign resolved_title = trmnl.plugin_settings.instance_name | default: "FIELD GUIDE" %}
-{% assign resolved_instance = date | default: plate_number | default: "" %}
+{% if plate_number and plate_number != "" %}
+  {% assign resolved_instance = plate_number | append: " • " | append: mode_label %}
+{% else %}
+  {% assign resolved_instance = date | default: mode_label %}
+{% endif %}
 
 {%- capture svg_logo -%}
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,9 +63,22 @@
 {% endtemplate %}
 
 {% template specimen_fact %}
-<div class="flex flex--col flex--left gap--none w--full w--max-full w--min-0 text--left">
-  <span class="label label--small label--gray 1bit:text--black text--left">{{ label }}</span>
-  <span class="description lg:description--base w--full w--max-full w--min-0 text--left" data-clamp="1" data-clamp-lg="2">{{ value | default: "—" | escape }}</span>
+<div class="item w--min-0">
+  <div class="meta"></div>
+  <div class="content w--full w--max-full w--min-0">
+    <span class="label label--small label--gray 1bit:text--black">{{ label }}</span>
+    <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ value | default: "—" | escape }}</span>
+  </div>
+</div>
+{% endtemplate %}
+
+{% template qr_badge %}
+<div class="outline p--1 flex flex--row flex--center-y gap--xsmall">
+  {{ url | qr_code: 2 }}
+  <div class="flex flex--col gap--none">
+    <span class="label label--small 1bit:text--black">FIELD</span>
+    <span class="label label--small 1bit:text--black">ENTRY</span>
+  </div>
 </div>
 {% endtemplate %}
 

@@ -37,8 +37,8 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
     %w[full half_horizontal half_vertical quadrant].each do |view|
       it "renders the #{view} view without overflow or problems" do
         screen = trmnl.render(view:, mocks:, custom_fields:)
-        expect(screen).to have_text('Fly Agaric')
-        expect(screen).to have_text('Amanita muscaria')
+        expect(screen).to have_text('Common Foxglove')
+        expect(screen).to have_text('Digitalis purpurea')
         expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
       end
@@ -46,14 +46,14 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
 
     it 'renders cleanly at large text scale without overflow' do
       screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
-      expect(screen).to have_text('Fly Agaric')
+      expect(screen).to have_text('Common Foxglove')
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end
 
     it 'hides QR code when show_qr is disabled' do
       screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_qr' => 'false'))
-      expect(screen).to have_text('Fly Agaric')
+      expect(screen).to have_text('Common Foxglove')
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end

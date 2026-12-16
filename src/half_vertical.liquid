@@ -1,9 +1,9 @@
 <div class="layout layout--col gap--small">
   {% if has_data and common_name %}
   <div class="flex flex--col flex--between gap--small h--full w--full w--max-full w--min-0">
-    <div class="flex flex--center w--full w--min-0">
+    <div class="outline p--2 flex flex--center w--full w--min-0">
       {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--[18cqh] lg:h--[22cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      <img class="image image-dither image--contain w--full h--[30cqh] lg:h--[34cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
@@ -15,7 +15,7 @@
         {% endif %}
       </div>
 
-      <span class="title title--base lg:title--xlarge w--full w--max-full w--min-0" data-clamp="2">
+      <span class="title title--large lg:title--xlarge w--full w--max-full w--min-0" data-clamp="2">
         {{ common_name | escape }}
       </span>
       {% if latin_name and latin_name != "" %}
@@ -24,13 +24,15 @@
       </span>
       {% endif %}
 
-      <div class="divider"></div>
+      <div class="border--h w--full"></div>
 
-      <span class="label label--small 1bit:text--black w--full w--max-full w--min-0 text--left" data-clamp="1">
-        {{ family | default: "—" | escape }} • {{ habitat | default: "—" | escape }}
-      </span>
+      <div class="grid grid--cols-2 gap--xsmall w--full w--min-0">
+        {% render "specimen_fact", label: "FAMILY", value: family %}
+        {% render "specimen_fact", label: "HABITAT", value: habitat %}
+      </div>
 
       {% if field_notes and field_notes != "" %}
+      <div class="border--h w--full"></div>
       <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="3">
         {{ field_notes | truncate: 140 | escape }}
       </span>
