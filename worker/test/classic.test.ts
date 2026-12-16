@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import classicPlates from "../src/data/classic-plates.json" with { type: "json" };
+import classicPlates from "../src/data/classic-plates.json";
 import { filterPlatesByCategory, getClassicSpecimen } from "../src/services/classic.js";
 import type { ClassicPlateRecord } from "../src/types.js";
 

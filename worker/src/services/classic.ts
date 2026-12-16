@@ -1,4 +1,4 @@
-import classicPlatesData from "../data/classic-plates.json" with { type: "json" };
+import classicPlatesData from "../data/classic-plates.json";
 import type { ClassicPlateRecord, SpecimenCategory, SpecimenPayload } from "../types.js";
 import { buildArtworkUrl, truncateAtWordBoundary } from "./artwork.js";
 
