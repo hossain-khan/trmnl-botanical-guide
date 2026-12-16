@@ -1,60 +1,56 @@
-# ============================================================================
-# TRMNL Private Plugin Configuration (src/settings.yml)
-# ============================================================================
 ---
-name: Botanical & Fungi Field Guide
-description: Daily flora & fungi field guide
-framework_version: latest
 strategy: polling
-refresh_interval: 1440
-
-polling_url: "https://botany.trmnl.us/v1/botanical/daily?mode={{mode}}&category={{category}}&lat_lon={{lat_lon | url_encode}}"
-polling_verb: get
-polling_headers: ""
-polling_body: ""
-
 no_screen_padding: 'no'
 dark_mode: 'no'
-
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: ''
+refresh_interval_floor: ''
+polling_url: https://botany.trmnl.us/v1/botanical/daily?mode={{mode}}&category={{category}}&lat_lon={{lat_lon | url_encode}}
+polling_headers:
+polling_body:
+id: 572969
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
-  - keyname: about
-    name: About Botanical & Fungi Field Guide
-    field_type: author_bio
-    category: art
-    description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your coordinates via iNaturalist. Recommended refresh interval is 1440 minutes (daily) for Classic mode or 360 minutes for Local mode.
-    github_url: https://github.com/hossain-khan/trmnl-botanical-guide
-    learn_more_url: https://botany.trmnl.us/health
-
-  - keyname: mode
-    field_type: select
-    name: Display Mode
-    description: Classic shows curated public-domain plates. Local shows recent sightings near your coordinates.
-    options:
-      - Classic Archive: classic
-      - Local Sightings: local
-    default: classic
-    optional: true
-
-  - keyname: category
-    field_type: select
-    name: Collection
-    description: Filter between plants/flora, mushrooms/fungi, or both.
-    options:
-      - All (Flora & Fungi): all
-      - Botanical (Flora): botanical
-      - Fungi (Mycology): fungi
-    default: all
-    optional: true
-
-  - keyname: lat_lon
-    field_type: lat_lon
-    name: Location (Local Mode Only)
-    description: Optional latitude and longitude for Local Seasonal Sightings via iNaturalist.
-    optional: true
-
-  - keyname: show_qr
-    field_type: boolean
-    name: Show QR Code
-    description: Display a QR code linking to Wikipedia or iNaturalist.
-    default: true
-    optional: true
+- keyname: about
+  name: About Botanical Field Guide
+  field_type: author_bio
+  category: art
+  description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your coordinates via iNaturalist. Recommended refresh interval is 1440 minutes (daily) for Classic mode or 360 minutes for Local mode.
+  github_url: https://github.com/hossain-khan/trmnl-botanical-guide
+  learn_more_url: https://botany.trmnl.us/health
+- keyname: mode
+  field_type: select
+  name: Display Mode
+  description: Classic shows curated public-domain plates. Local shows recent sightings near your coordinates.
+  options:
+  - Classic Archive: classic
+  - Local Sightings: local
+  default: classic
+  optional: true
+- keyname: category
+  field_type: select
+  name: Collection
+  description: Filter between plants/flora, mushrooms/fungi, or both.
+  options:
+  - All (Flora & Fungi): all
+  - Botanical (Flora): botanical
+  - Fungi (Mycology): fungi
+  default: all
+  optional: true
+- keyname: lat_lon
+  field_type: lat_lon
+  name: Location (Local Mode Only)
+  description: Optional latitude and longitude for Local Seasonal Sightings via iNaturalist.
+  optional: true
+- keyname: show_qr
+  field_type: boolean
+  name: Show QR Code
+  description: Display a QR code linking to Wikipedia or iNaturalist.
+  default: true
+  optional: true
+name: Botanical Field Guide
+description: Daily flora & fungi field guide
+refresh_interval: 1440
