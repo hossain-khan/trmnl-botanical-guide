@@ -1,30 +1,34 @@
-<div class="layout layout--row gap--small">
+<div class="layout layout--row gap--none">
   {% if has_data and common_name %}
-  <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small h--full w--full w--min-0">
-    <div class="col--span-5 portrait:col--span-12 outline p--1 flex flex--center h--full w--full w--min-0">
+  <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[36cqh] md:portrait:h--[36cqh] lg:portrait:h--[36cqh] w--full w--min-0 flex flex--center p--1">
       {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--[40cqh] lg:h--[44cqh] portrait:h--[18cqh] md:portrait:h--[18cqh] lg:portrait:h--[20cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
-    <div class="col--span-7 portrait:col--span-12 flex flex--col flex--between gap--xsmall h--full w--full w--max-full w--min-0">
-      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
-        <span class="label label--small label--inverted" data-clamp="1">
-          {{ season | default: "BOTANICAL" | escape }}
-        </span>
-        <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
-          {{ common_name | escape }}
-        </span>
-        {% if latin_name and latin_name != "" %}
-        <span class="description w--full w--max-full w--min-0" data-clamp="1">
-          <em>{{ latin_name | escape }}</em>
-        </span>
+    <div class="col--span-6 portrait:col--span-12 flex flex--col flex--center gap--xsmall h--full portrait:h--auto w--full w--max-full w--min-0 p--1 lg:p--2">
+      <div class="flex flex--row flex--between flex--center-y gap--xsmall border--h-50 pb--1 w--full w--min-0">
+        <span class="label label--small w--min-0">{{ plate_number | default: "SPECIMEN" | escape }}</span>
+        {% if season and season != "" %}
+        <span class="label label--small label--outline">{{ season | escape }}</span>
         {% endif %}
       </div>
 
-      <div class="border--h w--full"></div>
+      <span class="label label--small label--gray 1bit:text--black w--full w--min-0" data-clamp="1">{{ kingdom_label | default: "BOTANICAL" | escape }}</span>
 
-      {% render "specimen_fact", label: "FAMILY", value: family %}
+      <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
+        {{ common_name | escape }}
+      </span>
+      {% if latin_name and latin_name != "" %}
+      <span class="description w--full w--max-full w--min-0" data-clamp="1">
+        <em>{{ latin_name | escape }}</em>
+      </span>
+      {% endif %}
+
+      <div class="flex flex--col gap--none w--full w--min-0">
+        {% render "label_row", label: "FAMILY", value: family %}
+      </div>
     </div>
   </div>
   {% else %}
@@ -32,4 +36,4 @@
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: "" %}
