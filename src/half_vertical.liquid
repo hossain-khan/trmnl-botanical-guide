@@ -1,9 +1,9 @@
 <div class="layout layout--col gap--small">
   {% if has_data and common_name %}
-  <div class="flex flex--col flex--between gap--small h--full w--full w--max-full w--min-0">
-    <div class="outline p--2 flex flex--center w--full w--min-0">
+  <div class="flex flex--col gap--small h--full w--full w--max-full w--min-0">
+    <div class="h--[43cqh] lg:h--[43cqh] portrait:h--[30cqh] md:portrait:h--[30cqh] lg:portrait:h--[32cqh] w--full w--min-0 flex flex--center p--1 border--h-10">
       {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--[30cqh] lg:h--[34cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
@@ -24,19 +24,25 @@
       </span>
       {% endif %}
 
-      <div class="border--h w--full"></div>
+      <div class="border--h-10 w--full"></div>
 
       <div class="grid grid--cols-2 gap--xsmall w--full w--min-0">
         {% render "specimen_fact", label: "FAMILY", value: family %}
+        {% render "specimen_fact", label: "REGION", value: region %}
         {% render "specimen_fact", label: "HABITAT", value: habitat %}
+        {% render "specimen_fact", label: "NOTE", value: note %}
       </div>
 
       {% if field_notes and field_notes != "" %}
-      <div class="border--h w--full"></div>
+      <div class="border--h-10 w--full"></div>
       <span class="description lg:description--base w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="3">
         {{ field_notes | truncate: 140 | escape }}
       </span>
       {% endif %}
+
+      <span class="label label--small label--gray 1bit:text--black w--full w--min-0" data-clamp="1">
+        {{ source_name | default: "Wikimedia Commons" | escape }}
+      </span>
     </div>
   </div>
   {% else %}
@@ -44,4 +50,4 @@
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: "" %}
