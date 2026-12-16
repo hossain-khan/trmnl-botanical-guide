@@ -1,12 +1,19 @@
 {
   "has_data": true,
-  "title": "Example Value",
-  "value": 42,
-  "status": "success",
-  "status_label": "Online",
-  "status_description": "All systems operational and reporting on schedule.",
-  "metadata": "Updated 2m ago",
-  "detail_1": "100",
-  "detail_2": "50",
-  "detail_3": "75"
+  "mode": "classic",
+  "category": "fungi",
+  "plate_number": "PLATE NO. XVI",
+  "common_name": "Fly Agaric",
+  "latin_name": "Amanita muscaria",
+  "kingdom_label": "FUNGI • MYCOLOGY",
+  "family": "Amanitaceae",
+  "region": "Northern Hemisphere",
+  "habitat": "Birch & pine woodland",
+  "season": "Autumn",
+  "note": "Iconic, toxic",
+  "field_notes": "Scarlet cap dotted with white veil warts, white gills, and a skirted ring on the stem.",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Amanita_muscaria_JPG1.jpg/500px-Amanita_muscaria_JPG1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "source_name": "Wikimedia Commons / Wikipedia (Public Domain / CC)",
+  "source_url": "https://en.wikipedia.org/wiki/Amanita_muscaria",
+  "date": "2026-12-16"
 }

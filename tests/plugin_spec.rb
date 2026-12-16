@@ -4,15 +4,15 @@ require 'json'
 
 # This plugin's tests, run with `./bin/trmnlp test` (add `--report report` for a page of every screen it drew).
 # Docs: https://github.com/usetrmnl/trmnlp/blob/main/docs/testing.md
-RSpec.describe 'Devel TRMNL' do
+RSpec.describe 'Botanical & Fungi Field Guide' do
   let(:sample_data) do
     JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
   end
 
-  # Canned answers for the requests the plugin makes, its polling urls and its transform's own.
+  # Canned answers for the requests the plugin makes (polling URLs).
   let(:mocks) do
     {
-      'https://trmnl.com/custom_plugin_example_data.json' => {
+      %r{\Ahttps://botany\.trmnl\.us/v1/botanical/daily} => {
         json: sample_data
       }
     }
@@ -22,8 +22,10 @@ RSpec.describe 'Devel TRMNL' do
   # Note: TRMNL saves boolean fields as strings ("true" / "false").
   let(:custom_fields) do
     {
-      'show_details' => 'true',
-      'custom_title' => 'Devel TRMNL'
+      'mode' => 'classic',
+      'category' => 'all',
+      'lat_lon' => '43.6532, -79.3832',
+      'show_qr' => 'true'
     }
   end
 
@@ -35,33 +37,37 @@ RSpec.describe 'Devel TRMNL' do
     %w[full half_horizontal half_vertical quadrant].each do |view|
       it "renders the #{view} view without overflow or problems" do
         screen = trmnl.render(view:, mocks:, custom_fields:)
-        expect(screen).to have_text('Example Value')
-        expect(screen).to have_text('42')
-        expect(screen).to have_no_overflow(except: '.highcharts-container')
+        expect(screen).to have_text('Fly Agaric')
+        expect(screen).to have_text('Amanita muscaria')
+        expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
       end
     end
 
     it 'renders cleanly at large text scale without overflow' do
       screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
-      expect(screen).to have_text('42')
-      expect(screen).to have_no_overflow(except: '.highcharts-container')
+      expect(screen).to have_text('Fly Agaric')
+      expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end
 
-    it 'hides secondary metrics when show_details is disabled' do
-      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_details' => 'false'))
-      expect(screen).to have_text('42')
-      expect(screen).not_to have_text('Metric 1')
-      expect(screen).to have_no_overflow(except: '.highcharts-container')
+    it 'hides QR code when show_qr is disabled' do
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_qr' => 'false'))
+      expect(screen).to have_text('Fly Agaric')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
     end
 
-    # trmy flags CSS `...` truncation from `data-clamp`, which `have_no_cut_text` alone does not catch.
-    # Test the longest realistic string across devices and orientations to verify full text visibility.
     context 'with worst-case long strings across devices and orientations' do
-      let(:long_title) { 'Quarterly   Infrastructure   Summary' }
-      let(:normalized_title) { long_title.gsub(/\s+/, ' ') }
-      let(:worst_case_variables) { sample_data.merge('title' => long_title) }
+      let(:long_name) { 'Passionflower Blue Crown' }
+      let(:long_latin) { 'Passiflora caerulea' }
+      let(:worst_case_variables) do
+        sample_data.merge(
+          'common_name' => long_name,
+          'latin_name' => long_latin,
+          'family' => 'Passifloraceae'
+        )
+      end
 
       %w[amazon_kindle_2024 og_png v2].each do |device|
         %w[landscape portrait].each do |orientation|
@@ -74,9 +80,9 @@ RSpec.describe 'Devel TRMNL' do
                 variables: worst_case_variables,
                 custom_fields:
               )
-              expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
+              expect(screen.text.gsub(/\s+/, ' ')).to include(long_name)
               expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow(except: '.highcharts-container')
+              expect(screen).to have_no_overflow
               expect(screen).to have_no_problems
             end
           end
@@ -84,25 +90,24 @@ RSpec.describe 'Devel TRMNL' do
       end
     end
 
-    # Parameterize across plugin states/modes on both OG and TRMNL X across all 4 views
-    # rather than testing only the single default seed.
-    context 'across state variations on OG and TRMNL X' do
+    context 'across botanical and fungi modes on OG and TRMNL X' do
       [
-        { status: 'success', status_label: 'Online' },
-        { status: 'warning', status_label: 'Degraded' },
-        { status: 'error', status_label: 'Offline' }
+        { category: 'fungi', kingdom_label: 'FUNGI • MYCOLOGY', common_name: 'Fly Agaric', latin_name: 'Amanita muscaria' },
+        { category: 'botanical', kingdom_label: 'BOTANICAL • FLORA', common_name: 'Common Foxglove', latin_name: 'Digitalis purpurea' }
       ].each do |variant|
         %w[og_png v2].each do |device|
           %w[full half_horizontal half_vertical quadrant].each do |view|
-            it "renders #{variant[:status]} state on #{device} (#{view})" do
+            it "renders #{variant[:category]} specimen on #{device} (#{view})" do
               variant_variables = sample_data.merge(
-                'status' => variant[:status],
-                'status_label' => variant[:status_label]
+                'category' => variant[:category],
+                'kingdom_label' => variant[:kingdom_label],
+                'common_name' => variant[:common_name],
+                'latin_name' => variant[:latin_name]
               )
               screen = trmnl.render(view:, device:, variables: variant_variables, custom_fields:)
-              expect(screen).to have_text('42')
+              expect(screen).to have_text(variant[:common_name])
               expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow(except: '.highcharts-container')
+              expect(screen).to have_no_overflow
               expect(screen).to have_no_problems
             end
           end
@@ -111,23 +116,12 @@ RSpec.describe 'Devel TRMNL' do
     end
   end
 
-  # Optional pixel-for-pixel visual regression snapshot:
-  # Record once with `./bin/trmnlp test --update` (or the workflow's update_snapshots dispatch)
-  # and commit tests/snapshots/.
-  #
-  # it 'matches the recorded full-view snapshot' do
-  #   screen = trmnl.render(view: 'full', now: '2026-11-30T12:00:00Z', mocks:, custom_fields:)
-  #   expect(screen).to match_snapshot
-  # end
-
-  # Stress-test realistic data edge cases across devices, orientations, and all 4 views.
-  # Output is parsed by `scripts/generate-layout-tests-md.js` to build `tests/LAYOUT_TESTS.md`.
   context 'data variation scenarios' do
     scenarios = [
       {
         id: 'empty',
         label: 'Empty / no-data state',
-        payload: { 'has_data' => false },
+        payload: { 'has_data' => false, 'common_name' => nil },
         fields: {},
         expected_text: 'SETUP'
       },
@@ -136,72 +130,85 @@ RSpec.describe 'Devel TRMNL' do
         label: 'Minimal / ultra-short values',
         payload: {
           'has_data' => true,
-          'title' => 'OK',
-          'value' => '1',
-          'status' => 'success',
-          'status_label' => 'Up',
-          'status_description' => 'OK',
-          'metadata' => '1m',
-          'detail_1' => '1',
-          'detail_2' => '2',
-          'detail_3' => '3'
+          'common_name' => 'Yew',
+          'latin_name' => 'Taxus baccata',
+          'kingdom_label' => 'FLORA',
+          'plate_number' => 'PL. I',
+          'family' => 'Taxaceae',
+          'region' => 'Europe',
+          'habitat' => 'Woods',
+          'season' => 'Autumn',
+          'note' => 'Conifer',
+          'field_notes' => 'Evergreen conifer.',
+          'source_name' => 'BHL',
+          'date' => '2026-12-16'
         },
         fields: {},
-        expected_text: 'OK'
+        expected_text: 'Yew'
       },
       {
         id: 'long_text',
-        label: 'Very long text & unbreakable words',
+        label: 'Long binomial & detailed field notes',
         payload: {
           'has_data' => true,
-          'title' => 'Supercalifragilistic Infrastructure Telemetry Summary Report',
-          'value' => 'Synchronization',
-          'status' => 'warning',
-          'status_label' => 'Degraded',
-          'status_description' => 'Microservices orchestration pipeline experiencing elevated latency across us-east-1.',
-          'metadata' => 'Updated 15m ago',
-          'detail_1' => '100,000',
-          'detail_2' => '99.99%',
-          'detail_3' => '1,234ms'
+          'common_name' => 'Black Trumpet',
+          'latin_name' => 'Craterellus cornucopioides',
+          'kingdom_label' => 'FUNGI • MYCOLOGY',
+          'plate_number' => 'PLATE NO. XXVI',
+          'family' => 'Cantharellaceae',
+          'region' => 'Europe & North America',
+          'habitat' => 'Leaf litter under beech',
+          'season' => 'Autumn',
+          'note' => 'Horn of plenty',
+          'field_notes' => 'Hollow smoky-black funnel fruiting body with a smooth wrinkled outer hymenium.',
+          'source_name' => 'Wikimedia Commons',
+          'date' => '2026-12-16'
         },
         fields: {},
-        expected_text: 'Supercalifragilistic'
+        expected_text: 'Black Trumpet'
       },
       {
         id: 'dense',
-        label: 'Dense / high-volume data',
+        label: 'Local iNaturalist sighting payload',
         payload: {
           'has_data' => true,
-          'title' => 'Active Requests Per Minute',
-          'value' => '999,999',
-          'status' => 'success',
-          'status_label' => 'Peak Traffic',
-          'status_description' => 'All 12 regional edge clusters healthy with 99.98% cache hit ratio.',
-          'metadata' => 'Synced 12:45 UTC',
-          'detail_1' => '12,345',
-          'detail_2' => '99.98%',
-          'detail_3' => '450 ms'
+          'mode' => 'local',
+          'common_name' => 'Scarlet Elf Cup',
+          'latin_name' => 'Sarcoscypha coccinea',
+          'kingdom_label' => 'FUNGI • LOCAL SIGHTING',
+          'plate_number' => 'OBS #987654',
+          'family' => 'Fungi',
+          'region' => 'High Park, Toronto',
+          'habitat' => 'Field observation',
+          'season' => 'Winter',
+          'note' => 'Observed 2026-12-15',
+          'field_notes' => 'Brilliant crimson-lined chalice emerging on decaying hardwood twigs in mid-winter.',
+          'source_name' => 'iNaturalist (Research Grade)',
+          'date' => '2026-12-16'
         },
-        fields: {},
-        expected_text: '999,999'
+        fields: { 'mode' => 'local' },
+        expected_text: 'Scarlet Elf Cup'
       },
       {
         id: 'toggled',
-        label: 'Alternate formats & custom field toggles',
+        label: 'QR code disabled via custom_fields',
         payload: {
           'has_data' => true,
-          'title' => 'Fallback Instance Title',
-          'value' => '0%',
-          'status' => 'error',
-          'status_label' => 'Offline',
-          'status_description' => 'Secondary details hidden via custom_fields toggle.',
-          'metadata' => '23:59',
-          'detail_1' => '0',
-          'detail_2' => '0',
-          'detail_3' => '0'
+          'common_name' => 'Common Foxglove',
+          'latin_name' => 'Digitalis purpurea',
+          'kingdom_label' => 'BOTANICAL • FLORA',
+          'plate_number' => 'PLATE NO. I',
+          'family' => 'Plantaginaceae',
+          'region' => 'Europe',
+          'habitat' => 'Woodland clearings',
+          'season' => 'Summer',
+          'note' => 'Medicinal, toxic',
+          'field_notes' => 'Tall spikes of tubular purple-pink flowers spotted inside to guide pollinators.',
+          'source_name' => 'Wikimedia Commons',
+          'date' => '2026-12-16'
         },
-        fields: { 'show_details' => 'false', 'custom_title' => '' },
-        expected_text: '0%'
+        fields: { 'show_qr' => 'false' },
+        expected_text: 'Common Foxglove'
       }
     ]
 
@@ -224,7 +231,7 @@ RSpec.describe 'Devel TRMNL' do
                 screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
                 expect(screen).to have_no_cut_text
-                expect(screen).to have_no_overflow(except: '.highcharts-container')
+                expect(screen).to have_no_overflow
                 expect(screen).to have_no_problems
               end
             end

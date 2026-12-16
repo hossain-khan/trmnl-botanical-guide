@@ -1,36 +1,32 @@
-{% comment %}
-  ============================================================================
-  QUADRANT.LIQUID - Quarter-size Postcard Layout (400x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: One quarter of a 2x2 mashup (or cell in a 3x3 fluid mashup)
-  Usable Content Height: ~144px on OG (400px wide)
+<div class="layout layout--row gap--small">
+  {% if has_data and common_name %}
+  <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small h--full w--full w--min-0">
+    <div class="col--span-5 portrait:col--span-12 flex flex--center h--full w--full w--min-0">
+      {% if image_url and image_url != "" %}
+      <img class="image image-dither image--contain w--full h--[18cqh] lg:h--[22cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      {% endif %}
+    </div>
 
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Pick the ONE most important metric and display it clearly.
-  - Ruthlessly cut secondary metrics, long descriptions, and legends.
-  - Framework 3.4 automatically renders `.title_bar` in compact mode inside
-    mashup views.
-  ============================================================================
-{% endcomment %}
-
-<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
-
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full w--max-full w--min-0">
-    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-      {{ hero_val }}
-    </span>
-    <span class="label lg:label--large" data-clamp="2" data-clamp-lg="2">
-      {{ title | default: "Quick Stats" }}
-    </span>
+    <div class="col--span-7 portrait:col--span-12 flex flex--col flex--center-y gap--xsmall h--full w--full w--max-full w--min-0">
+      <span class="label label--small label--inverted" data-clamp="1">
+        {{ season | default: "BOTANICAL" | escape }}
+      </span>
+      <span class="title title--small lg:title--base w--full w--max-full w--min-0" data-clamp="2">
+        {{ common_name | escape }}
+      </span>
+      {% if latin_name and latin_name != "" %}
+      <span class="description w--full w--max-full w--min-0" data-clamp="1">
+        <em>{{ latin_name | escape }}</em>
+      </span>
+      {% endif %}
+      <span class="label label--small 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
+        {{ family | default: "—" | escape }}
+      </span>
+    </div>
   </div>
-
   {% else %}
     {% render "error_state", size: "quadrant" %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}

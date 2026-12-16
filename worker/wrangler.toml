@@ -1,0 +1,8 @@
+name = "trmnl-botanical-guide"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ARTWORK_SERVICE_URL = ""
+DEFAULT_CACHE_TTL_CLASSIC = "86400"
+DEFAULT_CACHE_TTL_LOCAL = "10800"

@@ -1,45 +1,40 @@
-{% comment %}
-  ============================================================================
-  HALF_HORIZONTAL.LIQUID - Half-size Horizontal Banner (800x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: Top or bottom half of a 1Tx1B stacked mashup
-  Usable Content Height: ~144px on OG (wide and shallow banner)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Very wide (800px), very shallow (~144px height).
-  - Columnize everything horizontally using `grid` with `col--span-{N}` or
-    `grid--cols-{N}`. Avoid vertical stacking so content does not overflow.
-  ============================================================================
-{% endcomment %}
-
 <div class="layout layout--row gap--medium">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
-
-  {% comment %}
-    12-column proportional Grid split:
-    - Left 5 columns: Hero metric
-    - Right 7 columns: 3 side-by-side detail items
-  {% endcomment %}
-  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full w--min-0">
-    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall w--full w--max-full w--min-0">
-      <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-        {{ hero_val }}
-      </span>
-      <span class="title title--small lg:title--large" data-clamp="2">
-        {{ title | default: "Example Value" }}
-      </span>
+  {% if has_data and common_name %}
+  <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium h--full w--full w--min-0">
+    <div class="col--span-3 portrait:col--span-12 flex flex--center h--full w--full w--min-0">
+      {% if image_url and image_url != "" %}
+      <img class="image image-dither image--contain w--full h--[20cqh] lg:h--[26cqh]" src="{{ image_url }}" alt="{{ common_name | escape }}">
+      {% endif %}
     </div>
 
-    <div class="col--span-7 grid grid--cols-3 gap--small lg:gap--medium w--full w--min-0">
-      {% render "metric_item", value: detail_1, label: "Metric 1" %}
-      {% render "metric_item", value: detail_2, label: "Metric 2" %}
-      {% render "metric_item", value: detail_3, label: "Metric 3" %}
+    <div class="col--span-9 portrait:col--span-12 flex flex--row flex--between flex--center-y gap--medium h--full w--full w--min-0">
+      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+        <div class="flex flex--row flex--center-y gap--small w--min-0">
+          <span class="label label--small label--inverted">{{ kingdom_label | default: "BOTANICAL" | escape }}</span>
+          {% if plate_number and plate_number != "" %}
+          <span class="label label--small 1bit:text--black">{{ plate_number | escape }}</span>
+          {% endif %}
+        </div>
+        <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="1">
+          {{ common_name | escape }}
+        </span>
+        {% if latin_name and latin_name != "" %}
+        <span class="description w--full w--max-full w--min-0" data-clamp="1">
+          <em>{{ latin_name | escape }}</em>
+        </span>
+        {% endif %}
+        <span class="label label--small 1bit:text--black w--full w--max-full w--min-0 text--left" data-clamp="1">
+          {{ family | default: "—" | escape }} • {{ season | default: "—" | escape }} • {{ region | default: "—" | escape }}
+        </span>
+      </div>
+
+      {% if show_qr and source_url and source_url != "" %}
+      <div class="flex flex--center">
+        {{ source_url | qr_code: 2 }}
+      </div>
+      {% endif %}
     </div>
   </div>
-
   {% else %}
     {% render "error_state", size: "half_horizontal" %}
   {% endif %}

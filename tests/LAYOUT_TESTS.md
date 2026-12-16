@@ -11,9 +11,9 @@
 |---|---|---:|---:|---:|---|
 | `empty` | Empty / no-data state | 32 | 0 | 32 | PASS |
 | `minimal` | Minimal / ultra-short values | 32 | 0 | 32 | PASS |
-| `long_text` | Very long text & unbreakable words | 32 | 0 | 32 | PASS |
-| `dense` | Dense / high-volume data | 32 | 0 | 32 | PASS |
-| `toggled` | Alternate formats & custom field toggles | 32 | 0 | 32 | PASS |
+| `long_text` | Long binomial & detailed field notes | 32 | 0 | 32 | PASS |
+| `dense` | Local iNaturalist sighting payload | 32 | 0 | 32 | PASS |
+| `toggled` | QR code disabled via custom_fields | 32 | 0 | 32 | PASS |
 
 ## Failures
 
@@ -121,7 +121,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![minimal frame portrait full](images/minimal-frame-portrait-full.png)<br>PASS (1440×2560) | ![minimal frame portrait half_horizontal](images/minimal-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![minimal frame portrait half_vertical](images/minimal-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![minimal frame portrait quadrant](images/minimal-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `long_text` — Very long text & unbreakable words
+### `long_text` — Long binomial & detailed field notes
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -171,7 +171,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![long_text frame portrait full](images/long_text-frame-portrait-full.png)<br>PASS (1440×2560) | ![long_text frame portrait half_horizontal](images/long_text-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![long_text frame portrait half_vertical](images/long_text-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![long_text frame portrait quadrant](images/long_text-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `dense` — Dense / high-volume data
+### `dense` — Local iNaturalist sighting payload
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
@@ -221,7 +221,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![dense frame portrait full](images/dense-frame-portrait-full.png)<br>PASS (1440×2560) | ![dense frame portrait half_horizontal](images/dense-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![dense frame portrait half_vertical](images/dense-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![dense frame portrait quadrant](images/dense-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `toggled` — Alternate formats & custom field toggles
+### `toggled` — QR code disabled via custom_fields
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
