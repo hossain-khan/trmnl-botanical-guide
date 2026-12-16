@@ -1,13 +1,13 @@
 <div class="layout layout--row gap--none">
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
-    <div class="col--span-4 portrait:col--span-12 h--full portrait:h--[26cqh] md:portrait:h--[26cqh] lg:portrait:h--[26cqh] w--full w--min-0 flex flex--center p--1 lg:p--2">
+    <div class="col--span-4 portrait:col--span-12 h--full portrait:h--[30cqh] md:portrait:h--[30cqh] lg:portrait:h--[30cqh] w--full w--min-0 flex flex--center p--1 lg:p--2">
       {% if image_url and image_url != "" %}
       <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
       {% endif %}
     </div>
 
-    <div class="col--span-8 portrait:col--span-12 h--full portrait:h--auto w--full w--max-full w--min-0 flex flex--row gap--small p--1 lg:p--2">
+    <div class="col--span-8 portrait:col--span-12 h--full portrait:h--[70cqh] md:portrait:h--[70cqh] lg:portrait:h--[70cqh] w--full w--max-full w--min-0 flex flex--row flex--center-y gap--small p--1 lg:p--2">
       <div class="flex flex--col gap--xsmall grow w--full w--max-full w--min-0">
         <div class="flex flex--row flex--center-y gap--xsmall w--full w--min-0">
           <span class="label label--small label--inverted">{{ kingdom_label | default: "BOTANICAL" | escape }}</span>
@@ -33,14 +33,14 @@
         <div class="border--h-10 w--full"></div>
 
         <div class="grid grid--cols-3 gap--small w--full w--min-0">
-          {% render "specimen_fact", label: "FAMILY", value: family %}
-          {% render "specimen_fact", label: "REGION", value: region %}
-          {% render "specimen_fact", label: "NOTE", value: note %}
+          {% render "specimen_fact", label: "FAMILY", value: family, lines: 1, lines_lg: 2, lines_portrait: 1 %}
+          {% render "specimen_fact", label: "REGION", value: region, lines: 1, lines_lg: 2, lines_portrait: 1 %}
+          {% render "specimen_fact", label: "NOTE", value: note, lines: 1, lines_lg: 2, lines_portrait: 1 %}
         </div>
 
         {% if field_notes and field_notes != "" %}
-        <span class="description w--full w--max-full w--min-0" data-clamp="1">
-          {{ field_notes | truncate: 120 | escape }}
+        <span class="description w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2" data-clamp-portrait="2">
+          {{ field_notes | escape }}
         </span>
         {% endif %}
       </div>
