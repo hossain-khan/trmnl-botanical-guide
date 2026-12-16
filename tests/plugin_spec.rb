@@ -209,6 +209,74 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
         },
         fields: { 'show_qr' => 'false' },
         expected_text: 'Common Foxglove'
+      },
+      {
+        id: 'landscape_image',
+        label: 'Landscape image aspect ratio',
+        payload: {
+          'has_data' => true,
+          'common_name' => 'Lavender',
+          'latin_name' => 'Lavandula angustifolia',
+          'kingdom_label' => 'BOTANICAL • FLORA',
+          'plate_number' => 'PLATE NO. XII',
+          'family' => 'Lamiaceae',
+          'region' => 'Mediterranean',
+          'habitat' => 'Dry sunny slopes',
+          'season' => 'Summer',
+          'note' => 'Aromatic herb',
+          'field_notes' => 'Aromatic evergreen shrub with narrow grey-green leaves and spikes of small purple flowers.',
+          'image_url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Single_lavender_flower02.jpg/960px-Single_lavender_flower02.jpg',
+          'source_name' => 'Wikimedia Commons / Wikipedia',
+          'source_url' => 'https://en.wikipedia.org/wiki/Lavandula',
+          'date' => '2026-12-16'
+        },
+        fields: {},
+        expected_text: 'Lavender'
+      },
+      {
+        id: 'extreme_text',
+        label: 'Extreme long strings across all fields',
+        payload: {
+          'has_data' => true,
+          'common_name' => "Meadow Crane's-bill of the Alpine Highlands",
+          'latin_name' => 'Geranium pratense subsp. pratense Linnaeus',
+          'kingdom_label' => 'BOTANICAL • ALPINE FLORA',
+          'plate_number' => 'PLATE NO. CXXVIII',
+          'family' => 'Geraniaceae',
+          'region' => 'Central and Northern Europe & Western Asia',
+          'habitat' => 'Meadows, pastures, roadsides and woodland edges',
+          'season' => 'Late Summer',
+          'note' => 'Protected in several regions',
+          'field_notes' => 'Perennial herb with deeply divided palmate leaves and saucer-shaped violet-blue flowers veined with white, flowering from June to September across temperate grasslands.',
+          'source_name' => 'Biodiversity Heritage Library / Wikimedia Commons Archive',
+          'date' => '2026-12-16'
+        },
+        fields: {},
+        expected_text: "Meadow Crane's-bill"
+      },
+      {
+        id: 'sparse',
+        label: 'Sparse fields with no image or optional metadata',
+        payload: {
+          'has_data' => true,
+          'mode' => 'classic',
+          'common_name' => 'Fern',
+          'latin_name' => nil,
+          'kingdom_label' => nil,
+          'plate_number' => nil,
+          'family' => 'Polypodiaceae',
+          'region' => nil,
+          'habitat' => nil,
+          'season' => nil,
+          'note' => nil,
+          'field_notes' => nil,
+          'image_url' => nil,
+          'source_name' => nil,
+          'source_url' => nil,
+          'date' => nil
+        },
+        fields: {},
+        expected_text: 'Fern'
       }
     ]
 
@@ -235,6 +303,29 @@ RSpec.describe 'Botanical & Fungi Field Guide' do
                 expect(screen).to have_no_problems
               end
             end
+          end
+        end
+      end
+    end
+  end
+
+  context 'with large text scale across devices and views' do
+    %w[og_png v2 frame].each do |device|
+      %w[landscape portrait].each do |orientation|
+        %w[full half_horizontal half_vertical quadrant].each do |view|
+          it "renders #{view} on #{device} (#{orientation}) at large text scale" do
+            screen = trmnl.render(
+              view:,
+              device:,
+              orientation:,
+              text_scale: 'large',
+              mocks:,
+              custom_fields:
+            )
+            expect(screen.text.gsub(/\s+/, ' ')).to include('Common Foxglove')
+            expect(screen).to have_no_cut_text
+            expect(screen).to have_no_overflow
+            expect(screen).to have_no_problems
           end
         end
       end
