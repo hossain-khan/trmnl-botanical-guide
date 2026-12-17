@@ -1,36 +1,48 @@
 <div class="layout layout--row gap--none">
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
-    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[36cqh] md:portrait:h--[36cqh] lg:portrait:h--[36cqh] w--full w--min-0 flex flex--center p--1">
-      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri %}
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[36cqh] md:portrait:h--[36cqh] lg:portrait:h--[36cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %}">
+      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri, frame: is_frame %}
     </div>
 
-    <div class="col--span-6 portrait:col--span-12 flex flex--col flex--center gap--xsmall h--full portrait:h--[64cqh] md:portrait:h--[64cqh] lg:portrait:h--[64cqh] w--full w--max-full w--min-0 p--1 lg:p--2">
-      <div class="flex flex--row flex--wrap flex--center-y gap--xsmall w--full w--min-0">
-        <span class="label label--small label--inverted" data-clamp="1">
+    <div class="col--span-6 portrait:col--span-12 flex flex--col flex--center {% if is_frame %}gap--medium p--6{% else %}gap--xsmall p--1 lg:p--2{% endif %} h--full portrait:h--[64cqh] md:portrait:h--[64cqh] lg:portrait:h--[64cqh] w--full w--max-full w--min-0">
+      <div class="flex flex--row flex--wrap flex--center-y {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--full w--min-0">
+        <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--inverted" data-clamp="1">
           {{ kingdom_label | default: "BOTANICAL" | escape }}
         </span>
         {% if season and season != "" %}
-        <span class="label label--small label--outline">{{ season | escape }}</span>
+        <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--outline">{{ season | escape }}</span>
         {% endif %}
       </div>
 
+      {% if is_frame %}
+      <span class="text--mega text--bold w--full w--max-full w--min-0" data-clamp="2" data-clamp-portrait="3">
+        {{ common_name | escape }}
+      </span>
+      {% else %}
       <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2" data-clamp-portrait="3">
         {{ common_name | escape }}
       </span>
+      {% endif %}
       {% if latin_name and latin_name != "" %}
+      {% if is_frame %}
+      <span class="text--xxlarge w--full w--max-full w--min-0" data-clamp="1" data-clamp-portrait="2">
+        <em>{{ latin_name | escape }}</em>
+      </span>
+      {% else %}
       <span class="description w--full w--max-full w--min-0" data-clamp="1" data-clamp-portrait="2">
         <em>{{ latin_name | escape }}</em>
       </span>
       {% endif %}
+      {% endif %}
 
       <div class="border--h-10 w--full"></div>
 
-      {% render "specimen_fact", label: "FAMILY", value: family, lines: 1, lines_lg: 1, lines_portrait: 2 %}
+      {% render "specimen_fact", label: "FAMILY", value: family, lines: 1, lines_lg: 1, lines_portrait: 2, frame: is_frame %}
     </div>
   </div>
   {% else %}
-    {% render "error_state", size: "quadrant" %}
+    {% render "error_state", size: "quadrant", frame: is_frame %}
   {% endif %}
 </div>
 

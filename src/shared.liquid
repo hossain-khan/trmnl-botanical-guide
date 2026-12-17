@@ -23,6 +23,11 @@
 {% endcomment %}
 {% assign resolved_instance = mode_label %}
 
+{% assign is_frame = false %}
+{% if trmnl.device.model == "frame" or trmnl.device.width >= 2000 or trmnl.device.height >= 2000 %}
+  {% assign is_frame = true %}
+{% endif %}
+
 {%- capture svg_logo -%}
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
@@ -45,31 +50,54 @@
 
 {% template error_state %}
 {% if size == 'full' %}
-<div class="flex flex--col flex--center gap--medium h--full text--center">
+<div class="flex flex--col flex--center {% if frame %}gap--xlarge{% else %}gap--medium{% endif %} h--full text--center">
+  {% if frame %}
+  <span class="label label--xxlarge label--inverted">SETUP REQUIRED</span>
+  <span class="text--giga text--bold">Specimen Unavailable</span>
+  <span class="text--xxlarge" data-clamp="2" data-clamp-lg-portrait="3">{{ message | default: "Unable to load botanical specimen data. Check your plugin configuration or retry shortly." }}</span>
+  {% else %}
   <span class="label label--large label--inverted">SETUP REQUIRED</span>
   <span class="title title--large lg:title--xlarge">Specimen Unavailable</span>
-  <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
-    {{ message | default: "Unable to load botanical specimen data. Check your plugin configuration or retry shortly." }}
-  </span>
+  <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">{{ message | default: "Unable to load botanical specimen data. Check your plugin configuration or retry shortly." }}</span>
+  {% endif %}
 </div>
 {% elsif size == 'half_horizontal' %}
-<div class="flex flex--row flex--center gap--medium h--full">
+<div class="flex flex--row flex--center {% if frame %}gap--xlarge{% else %}gap--medium{% endif %} h--full">
+  {% if frame %}
+  <span class="label label--xxlarge label--inverted">SETUP</span>
+  <div class="flex flex--col gap--small">
+    <span class="text--giga text--bold">Specimen Unavailable</span>
+    <span class="text--xxlarge" data-clamp="1">{{ message | default: "Check plugin settings to begin." }}</span>
+  </div>
+  {% else %}
   <span class="label label--inverted">SETUP</span>
   <div class="flex flex--col gap--xsmall">
     <span class="title title--small lg:title--base">Specimen Unavailable</span>
     <span class="description" data-clamp="1">{{ message | default: "Check plugin settings to begin." }}</span>
   </div>
+  {% endif %}
 </div>
 {% elsif size == 'half_vertical' %}
-<div class="flex flex--col flex--center gap--small h--full text--center">
+<div class="flex flex--col flex--center {% if frame %}gap--large{% else %}gap--small{% endif %} h--full text--center">
+  {% if frame %}
+  <span class="label label--xxlarge label--inverted">SETUP</span>
+  <span class="text--giga text--bold">Specimen Unavailable</span>
+  <span class="text--xxlarge" data-clamp="2">{{ message | default: "Check plugin settings to begin." }}</span>
+  {% else %}
   <span class="label label--inverted">SETUP</span>
   <span class="title title--small lg:title--base">Specimen Unavailable</span>
   <span class="description" data-clamp="2">{{ message | default: "Check plugin settings to begin." }}</span>
+  {% endif %}
 </div>
 {% else %}
-<div class="flex flex--col flex--center gap--xsmall h--full text--center">
+<div class="flex flex--col flex--center {% if frame %}gap--medium{% else %}gap--xsmall{% endif %} h--full text--center">
+  {% if frame %}
+  <span class="label label--xlarge label--inverted">SETUP</span>
+  <span class="text--xxlarge" data-clamp="1">{{ message | default: "No specimen data" }}</span>
+  {% else %}
   <span class="label label--small label--inverted">SETUP</span>
   <span class="description" data-clamp="1">{{ message | default: "No specimen data" }}</span>
+  {% endif %}
 </div>
 {% endif %}
 {% endtemplate %}
@@ -81,11 +109,19 @@
 <div class="item w--min-0">
   <div class="meta"></div>
   <div class="content w--full w--max-full w--min-0 pb--1">
+    {% if frame %}
+    <span class="label label--xxlarge label--gray 1bit:text--black">{{ label }}</span>
+    <span class="text--xxlarge w--full w--max-full w--min-0"
+      data-clamp="{{ fact_lines }}"
+      data-clamp-lg="{{ fact_lines_lg }}"
+      data-clamp-portrait="{{ fact_lines_portrait }}">{{ value | default: "—" | escape }}</span>
+    {% else %}
     <span class="label label--small label--gray 1bit:text--black">{{ label }}</span>
     <span class="description lg:description--base w--full w--max-full w--min-0"
       data-clamp="{{ fact_lines }}"
       data-clamp-lg="{{ fact_lines_lg }}"
       data-clamp-portrait="{{ fact_lines_portrait }}">{{ value | default: "—" | escape }}</span>
+    {% endif %}
   </div>
 </div>
 {% endtemplate %}
@@ -94,14 +130,30 @@
 {% if image_url and image_url != "" %}
 <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
 {% else %}
-<div class="flex flex--col flex--center gap--xsmall h--full w--full w--min-0">
+<div class="flex flex--col flex--center {% if frame %}gap--large{% else %}gap--xsmall{% endif %} h--full w--full w--min-0">
+  {% if frame %}
+  <img class="image image--adaptive w--64 h--64" src="{{ placeholder_icon }}" alt="Specimen image unavailable">
+  <span class="label label--xxlarge label--gray 1bit:text--black text--center">IMAGE UNAVAILABLE</span>
+  {% else %}
   <img class="image image--adaptive w--24 h--24 lg:w--32 lg:h--32 portrait:w--20 portrait:h--20 md:portrait:w--20 md:portrait:h--20 lg:portrait:w--24 lg:portrait:h--24" src="{{ placeholder_icon }}" alt="Specimen image unavailable">
   <span class="label label--small label--gray 1bit:text--black text--center">IMAGE UNAVAILABLE</span>
+  {% endif %}
 </div>
 {% endif %}
 {% endtemplate %}
 
 {% template qr_badge %}
+{% if frame %}
+<div class="outline p--4 flex flex--row flex--center-y gap--small w--min-0">
+  <div class="w--[10cqw] w--min-0">
+    {{ url | qr_code: 2 }}
+  </div>
+  <div class="flex flex--col gap--none no-shrink">
+    <span class="label label--xxlarge 1bit:text--black">FIELD</span>
+    <span class="label label--xxlarge 1bit:text--black">ENTRY</span>
+  </div>
+</div>
+{% else %}
 <div class="outline p--1 flex flex--row flex--center-y gap--xsmall w--min-0">
   <div class="w--[10cqw] w--min-0">
     {{ url | qr_code: 2 }}
@@ -111,6 +163,7 @@
     <span class="label label--small 1bit:text--black">ENTRY</span>
   </div>
 </div>
+{% endif %}
 {% endtemplate %}
 
 {% template title_bar %}
