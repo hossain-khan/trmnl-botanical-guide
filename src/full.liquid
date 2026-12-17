@@ -1,68 +1,86 @@
 <div class="layout layout--col gap--none">
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
-    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[42cqh] md:portrait:h--[42cqh] lg:portrait:h--[42cqh] w--full w--min-0 flex flex--center p--1 lg:p--2">
-      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri %}
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[42cqh] md:portrait:h--[42cqh] lg:portrait:h--[42cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--6{% else %}p--1 lg:p--2{% endif %}">
+      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri, frame: is_frame %}
     </div>
 
-    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[49cqh] md:portrait:h--[49cqh] lg:portrait:h--[49cqh] flex flex--col gap--small p--2 lg:p--4 w--full w--max-full w--min-0">
-      <div class="flex flex--row flex--between flex--center-y gap--small w--full w--min-0">
-        <div class="flex flex--row flex--center-y gap--xsmall w--min-0">
-          <span class="label label--small label--inverted">{{ kingdom_label | default: "BOTANICAL • FLORA" | escape }}</span>
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[49cqh] md:portrait:h--[49cqh] lg:portrait:h--[49cqh] flex flex--col {% if is_frame %}gap--large p--8{% else %}gap--small p--2 lg:p--4{% endif %} w--full w--max-full w--min-0">
+      <div class="flex flex--row flex--between flex--center-y {% if is_frame %}gap--medium{% else %}gap--small{% endif %} w--full w--min-0">
+        <div class="flex flex--row flex--center-y {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--min-0">
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--inverted">{{ kingdom_label | default: "BOTANICAL • FLORA" | escape }}</span>
           {% if season and season != "" %}
-          <span class="label label--small label--outline">{{ season | escape }}</span>
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--outline">{{ season | escape }}</span>
           {% endif %}
         </div>
         {% if plate_number and plate_number != "" %}
-        <span class="label label--small label--gray 1bit:text--black w--min-0" data-clamp="1">{{ plate_number | escape }}</span>
+        <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--gray 1bit:text--black w--min-0" data-clamp="1">{{ plate_number | escape }}</span>
         {% endif %}
       </div>
 
-      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+      <div class="flex flex--col {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--full w--max-full w--min-0">
+        {% if is_frame %}
+        <span class="text--giga text--bold w--full w--max-full w--min-0" data-clamp="2">
+          {{ common_name | escape }}
+        </span>
+        {% else %}
         <span class="title title--xlarge lg:title--xxlarge w--full w--max-full w--min-0" data-clamp="2">
           {{ common_name | escape }}
         </span>
+        {% endif %}
         {% if latin_name and latin_name != "" %}
+        {% if is_frame %}
+        <span class="text--xxlarge w--full w--max-full w--min-0" data-clamp="1">
+          <em>{{ latin_name | escape }}</em>
+        </span>
+        {% else %}
         <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="1">
           <em>{{ latin_name | escape }}</em>
         </span>
+        {% endif %}
         {% endif %}
       </div>
 
       <div class="border--h-10 w--full"></div>
 
-      <div class="grid grid--cols-2 gap--small w--full w--min-0">
-        {% render "specimen_fact", label: "FAMILY", value: family, lines: 2, lines_lg: 3, lines_portrait: 3 %}
-        {% render "specimen_fact", label: "NATIVE / REGION", value: region, lines: 2, lines_lg: 3, lines_portrait: 3 %}
-        {% render "specimen_fact", label: "HABITAT", value: habitat, lines: 2, lines_lg: 3, lines_portrait: 3 %}
-        {% render "specimen_fact", label: "STATUS / NOTE", value: note, lines: 2, lines_lg: 3, lines_portrait: 3 %}
+      <div class="grid grid--cols-2 {% if is_frame %}gap--medium{% else %}gap--small{% endif %} w--full w--min-0">
+        {% render "specimen_fact", label: "FAMILY", value: family, lines: 2, lines_lg: 3, lines_portrait: 3, frame: is_frame %}
+        {% render "specimen_fact", label: "NATIVE / REGION", value: region, lines: 2, lines_lg: 3, lines_portrait: 3, frame: is_frame %}
+        {% render "specimen_fact", label: "HABITAT", value: habitat, lines: 2, lines_lg: 3, lines_portrait: 3, frame: is_frame %}
+        {% render "specimen_fact", label: "STATUS / NOTE", value: note, lines: 2, lines_lg: 3, lines_portrait: 3, frame: is_frame %}
       </div>
 
       {% if field_notes and field_notes != "" %}
+      {% if is_frame %}
+      <span class="text--xxlarge w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="4" data-clamp-portrait="4">
+        {{ field_notes | escape }}
+      </span>
+      {% else %}
       <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="4">
         {{ field_notes | escape }}
       </span>
       {% endif %}
+      {% endif %}
 
       <div class="grow"></div>
 
-      <div class="flex flex--row flex--between flex--center-y gap--small w--full w--min-0">
+      <div class="flex flex--row flex--between flex--center-y {% if is_frame %}gap--medium{% else %}gap--small{% endif %} w--full w--min-0">
         <div class="flex flex--col gap--none w--min-0 grow">
-          <span class="label label--small label--gray 1bit:text--black text--left w--full w--max-full w--min-0" data-clamp="2">
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--gray 1bit:text--black text--left w--full w--max-full w--min-0" data-clamp="2">
             {{ source_name | default: "Wikimedia Commons" | escape }}
           </span>
           {% if date and date != "" %}
-          <span class="label label--small label--gray 1bit:text--black text--left w--full w--max-full w--min-0">{{ date | escape }}</span>
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--gray 1bit:text--black text--left w--full w--max-full w--min-0">{{ date | escape }}</span>
           {% endif %}
         </div>
         {% if show_qr and source_url and source_url != "" %}
-          {% render "qr_badge", url: source_url %}
+          {% render "qr_badge", url: source_url, frame: is_frame %}
         {% endif %}
       </div>
     </div>
   </div>
   {% else %}
-    {% render "error_state", size: "full" %}
+    {% render "error_state", size: "full", frame: is_frame %}
   {% endif %}
 </div>
 
