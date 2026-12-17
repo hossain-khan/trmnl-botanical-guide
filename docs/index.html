@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Botanical Field Guide — TRMNL ePaper Plugin</title>
+  <meta name="description" content="Daily vintage botanical &amp; mycological plates or local iNaturalist sightings rendered for TRMNL ePaper displays.">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="images/icon.png" alt="" width="40" height="40">
+        <span>Botanical Field Guide</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#layouts">TRMNL X Previews</a></li>
+          <li><a href="#config">Configuration</a></li>
+          <li><a href="https://github.com/hossain-khan/trmnl-botanical-guide" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">TRMNL ePaper Recipe &amp; Edge API</p>
+          <h1>A daily herbarium &amp; fungi field guide on your ePaper display.</h1>
+          <p class="lead">
+            Rotate daily through curated public-domain botanical and mycological plates, or switch to
+            Local Sightings to surface research-grade iNaturalist observations near your coordinates.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://trmnl.com/plugin_settings/572969/edit" rel="noopener">Open in TRMNL</a>
+            <a class="btn btn-secondary" href="#layouts">Explore TRMNL X Layouts</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>30+ Plates</dt>
+              <dd>Curated flora &amp; fungi</dd>
+            </div>
+            <div>
+              <dt>4 Layouts</dt>
+              <dd>Full, Half H/V, Quadrant</dd>
+            </div>
+            <div>
+              <dt>Edge Cached</dt>
+              <dd>Cloudflare Worker API</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="device-frame">
+          <img
+            src="images/trmnl-x-full-landscape.png"
+            alt="Botanical Field Guide rendered on TRMNL X in full landscape view showing Scarlet Elf Cup with metadata and QR entry"
+            width="1872"
+            height="1404"
+            fetchpriority="high"
+          >
+          <figcaption>TRMNL X (Full Landscape • 1872×1404)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for passive ePaper reading</h2>
+          <p>Zero-config out of the box, with location-aware local sightings and adaptive TRMNL Framework 3.4 layouts.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <h3>Classic Archive Mode</h3>
+            <p>
+              Zero-config default rotating deterministically by UTC day across 30 verified Wikimedia Commons
+              and Wikipedia botanical and mycological specimens.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Local Sightings Mode</h3>
+            <p>
+              Provide your <code>lat_lon</code> coordinates to fetch research-grade plant and fungi observations
+              within 15 km via iNaturalist, with automatic archive fallback.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Native Dithering &amp; QR</h3>
+            <p>
+              Uses TRMNL Framework 3.4 <code>image-dither</code> for crisp ePaper halftone plates and the built-in
+              <code>qr_code</code> filter linking straight to each species entry.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Edge-Cached Worker</h3>
+            <p>
+              Powered by a Hono Cloudflare Worker at <code>botany.trmnl.us</code> with 24-hour classic caching
+              and 3-hour 11 km grid caching for local sightings.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="layouts" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>TRMNL X Rendering Previews</h2>
+          <p>Every view adapts cleanly across TRMNL X landscape, portrait, and mashup slots without text clipping or overflow.</p>
+        </div>
+
+        <div class="layout-grid">
+          <article class="card layout-card layout-card--wide">
+            <img
+              src="images/trmnl-x-full-landscape.png"
+              alt="TRMNL X Full Landscape layout preview"
+              width="1872"
+              height="1404"
+              loading="lazy"
+            >
+            <header>
+              <h3>Full — Landscape</h3>
+              <span class="badge">Plate-Forward Split</span>
+            </header>
+            <p>
+              Full-height specimen plate on the left paired with taxonomic header, 2×2 metadata grid,
+              field notes, and a framed Field Entry QR badge.
+            </p>
+          </article>
+
+          <article class="card layout-card">
+            <img
+              src="images/trmnl-x-full-portrait.png"
+              alt="TRMNL X Full Portrait layout preview"
+              width="1404"
+              height="1872"
+              loading="lazy"
+            >
+            <header>
+              <h3>Full — Portrait</h3>
+              <span class="badge">Stacked Cascade</span>
+            </header>
+            <p>
+              Automatically stacks the plate above the taxonomy and field notes in portrait orientation.
+            </p>
+          </article>
+
+          <article class="card layout-card">
+            <img
+              src="images/trmnl-x-half-horizontal.png"
+              alt="TRMNL X Half Horizontal mashup layout preview"
+              width="1872"
+              height="1404"
+              loading="lazy"
+            >
+            <header>
+              <h3>Half Horizontal</h3>
+              <span class="badge">1Tx1B Mashup</span>
+            </header>
+            <p>
+              Compact horizontal card with specimen plate, binomial title, key metadata, and QR badge.
+            </p>
+          </article>
+
+          <article class="card layout-card">
+            <img
+              src="images/trmnl-x-half-vertical.png"
+              alt="TRMNL X Half Vertical mashup layout preview"
+              width="1872"
+              height="1404"
+              loading="lazy"
+            >
+            <header>
+              <h3>Half Vertical</h3>
+              <span class="badge">1Lx1R Mashup</span>
+            </header>
+            <p>
+              Top specimen frame with taxonomy, family/habitat grid, and truncated field notes below.
+            </p>
+          </article>
+
+          <article class="card layout-card">
+            <img
+              src="images/trmnl-x-quadrant.png"
+              alt="TRMNL X Quadrant mashup layout preview"
+              width="1872"
+              height="1404"
+              loading="lazy"
+            >
+            <header>
+              <h3>Quadrant</h3>
+              <span class="badge">2×2 Mashup</span>
+            </header>
+            <p>
+              Minimalist glance card featuring the specimen plate, season badge, common/Latin name, and family.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="config" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Plugin Options &amp; API</h2>
+          <p>Customize the display mode and collection directly from your TRMNL plugin settings.</p>
+        </div>
+
+        <div class="config-grid">
+          <article class="card">
+            <h3>Custom Fields</h3>
+            <dl class="spec-list">
+              <div>
+                <dt><code>mode</code></dt>
+                <dd><code>classic</code> (default) or <code>local</code></dd>
+              </div>
+              <div>
+                <dt><code>category</code></dt>
+                <dd><code>all</code> (default), <code>botanical</code>, or <code>fungi</code></dd>
+              </div>
+              <div>
+                <dt><code>lat_lon</code></dt>
+                <dd>Optional coordinates for Local Sightings</dd>
+              </div>
+              <div>
+                <dt><code>show_qr</code></dt>
+                <dd>Boolean toggle for the Field Entry QR code</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <h3>Worker Endpoints</h3>
+            <dl class="spec-list">
+              <div>
+                <dt><code>GET /health</code></dt>
+                <dd>Service status &amp; version (<code>1.0.0</code>)</dd>
+              </div>
+              <div>
+                <dt><code>GET /v1/botanical/daily</code></dt>
+                <dd>Normalized specimen JSON for TRMNL polling</dd>
+              </div>
+              <div>
+                <dt>Base URL</dt>
+                <dd><a href="https://botany.trmnl.us/health" rel="noopener"><code>https://botany.trmnl.us</code></a></dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Botanical Field Guide • MIT License</p>
+      <p><a href="https://github.com/hossain-khan/trmnl-botanical-guide" rel="noopener">hossain-khan/trmnl-botanical-guide</a></p>
+    </div>
+  </footer>
+</body>
+</html>
