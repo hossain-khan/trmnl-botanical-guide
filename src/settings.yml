@@ -18,7 +18,7 @@ custom_fields:
   name: About Botanical Field Guide
   field_type: author_bio
   category: art,life
-  description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your coordinates via iNaturalist. Recommended refresh interval is 1440 minutes (daily) for Classic mode or 360 minutes for Local mode.
+  description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your city via iNaturalist.
   github_url: https://github.com/hossain-khan/trmnl-botanical-guide
   learn_more_url: https://hossain-khan.github.io/trmnl-botanical-guide/
   email_address: trmnl@hossain.dev
