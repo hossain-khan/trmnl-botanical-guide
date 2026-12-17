@@ -44,7 +44,7 @@ custom_fields:
 - keyname: lat_lon
   field_type: lat_lon
   name: Location (Local Mode Only)
-  description: Optional latitude and longitude for Local Seasonal Sightings via iNaturalist.
+  description: Search your city or postal code (only used when Display Mode is Local Sightings).
   optional: true
 - keyname: show_qr
   field_type: boolean
