@@ -1,7 +1,7 @@
 <div class="layout layout--col gap--small">
   {% if has_data and common_name %}
   <div class="flex flex--col flex--center-x gap--small h--full w--full w--max-full w--min-0">
-    <div class="{% if is_frame %}h--[34cqh] lg:h--[36cqh]{% else %}h--[30cqh] lg:h--[36cqh]{% endif %} portrait:h--[28cqh] md:portrait:h--[28cqh] lg:portrait:h--[30cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %} border--h-10">
+    <div class="{% if is_frame %}h--[34cqh] lg:h--[36cqh]{% else %}h--[30cqh] lg:h--[36cqh] grow portrait:h--max-[38cqh] md:portrait:h--max-[38cqh] lg:portrait:h--max-[38cqh]{% endif %} portrait:h--[28cqh] md:portrait:h--[28cqh] lg:portrait:h--[30cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %} border--h-10">
       {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri, frame: is_frame %}
     </div>
 
