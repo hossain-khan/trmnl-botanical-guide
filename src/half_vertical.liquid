@@ -1,11 +1,11 @@
 <div class="layout layout--col gap--small">
   {% if has_data and common_name %}
-  <div class="flex flex--col gap--small h--full w--full w--max-full w--min-0">
-    <div class="h--[34cqh] lg:h--[36cqh] portrait:h--[28cqh] md:portrait:h--[28cqh] lg:portrait:h--[30cqh] grow w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %} border--h-10">
+  <div class="flex flex--col flex--center-x gap--small h--full w--full w--max-full w--min-0">
+    <div class="{% if is_frame %}h--[34cqh] lg:h--[36cqh]{% else %}h--[30cqh] lg:h--[36cqh]{% endif %} portrait:h--[28cqh] md:portrait:h--[28cqh] lg:portrait:h--[30cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %} border--h-10">
       {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri, frame: is_frame %}
     </div>
 
-    <div class="flex flex--col {% if is_frame %}gap--large{% else %}gap--xsmall{% endif %} w--full w--max-full w--min-0">
+    <div class="flex flex--col {% if is_frame %}gap--large{% else %}gap--[4px]{% endif %} w--full w--max-full w--min-0">
       <div class="flex flex--row flex--between flex--center-y {% if is_frame %}gap--medium{% else %}gap--xsmall{% endif %} w--full w--min-0">
         <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--inverted">{{ kingdom_label | default: "BOTANICAL" | escape }}</span>
         {% if season and season != "" %}
@@ -36,7 +36,7 @@
 
       <div class="border--h-10 w--full"></div>
 
-      <div class="grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {% if is_frame %}gap--medium{% else %}gap--xsmall{% endif %} w--full w--min-0">
+      <div class="grid grid--cols-1 {% if is_frame %}gap--medium{% else %}gap--[2px]{% endif %} w--full w--min-0">
         {% render "specimen_fact", label: "FAMILY", value: family, lines: 2, lines_lg: 2, lines_portrait: 4, frame: is_frame %}
         {% render "specimen_fact", label: "REGION", value: region, lines: 2, lines_lg: 2, lines_portrait: 4, frame: is_frame %}
         {% render "specimen_fact", label: "HABITAT", value: habitat, lines: 2, lines_lg: 2, lines_portrait: 4, frame: is_frame %}
