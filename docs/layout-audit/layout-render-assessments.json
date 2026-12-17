@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "554c864",
+  "audited_commit": "e165943",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -95,14 +95,7 @@
       "description": "Minimal metadata, nil optional fields and no image."
     }
   },
-  "findings": {
-    "quadrant_extreme_clamp": {
-      "severity": "warning",
-      "title": "Extreme title / Latin truncated in landscape quadrant",
-      "description": "In the landscape quadrant the extreme specimen title and Latin string clamp with ellipses (\"Meadow Crane's-bill of …\", \"Geranium pratense subsp. pr…\").",
-      "fix": "Consider a smaller compact title scale or 3-line title allowance with Latin shortened/hidden in quadrant, or document quadrant as a deliberate minimal tier; verify 400×240 and TRMNL X quadrant."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "empty-og_png-landscape-full",
@@ -2256,11 +2249,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/extreme_text-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "quadrant_extreme_clamp"
-      ],
-      "assessment": "Functional layout; visible issue(s): Extreme title / Latin truncated in landscape quadrant."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_png-portrait-full",
@@ -2346,11 +2337,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/extreme_text-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "quadrant_extreme_clamp"
-      ],
-      "assessment": "Functional layout; visible issue(s): Extreme title / Latin truncated in landscape quadrant."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_bwry-portrait-full",
@@ -2436,11 +2425,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/extreme_text-v2-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "quadrant_extreme_clamp"
-      ],
-      "assessment": "Functional layout; visible issue(s): Extreme title / Latin truncated in landscape quadrant."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-v2-portrait-full",
