@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "dd275ba",
+  "audited_commit": "198faae",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -96,23 +96,11 @@
     }
   },
   "findings": {
-    "half_vertical_extreme_clamp": {
-      "severity": "warning",
-      "title": "Landscape half-vertical clips Habitat at 2 lines",
-      "description": "With extreme_text, the HABITAT value in the 2-column landscape half-vertical grid is capped at 2 lines (\"Meadows, pastures, roadsides and woodland e…\") even though other fields now fit.",
-      "fix": "Try lines: 3 for HABITAT (or all half-vertical landscape facts) and offset by trimming image band/gap; verify extreme_text, long_text, and dense at 400×480 and on TRMNL X."
-    },
     "quadrant_extreme_clamp": {
       "severity": "warning",
       "title": "Extreme title / Latin truncated in landscape quadrant",
       "description": "In the landscape quadrant the extreme specimen title and Latin string clamp with ellipses (\"Meadow Crane's-bill of …\", \"Geranium pratense subsp. pr…\").",
       "fix": "Consider a smaller compact title scale or 3-line title allowance with Latin shortened/hidden in quadrant, or document quadrant as a deliberate minimal tier; verify 400×240 and TRMNL X quadrant."
-    },
-    "portrait_half_vertical_landscape_image_gap": {
-      "severity": "warning",
-      "title": "Landscape image floats in growing portrait half-vertical band",
-      "description": "The half-vertical plate panel uses grow to fill leftover height; with a 4:3 landscape photo the contained image is width-limited and centered inside a very tall panel, leaving large whitespace above and below the plate.",
-      "fix": "Cap the portrait image band height (or avoid grow when extra height would not enlarge the plate), or crop safely with image--cover; verify landscape_image and portrait plate cases."
     }
   },
   "renderings": [
@@ -1949,11 +1937,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/landscape_image-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_landscape_image_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Landscape image floats in growing portrait half-vertical band."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_png-portrait-quadrant",
@@ -2039,11 +2025,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/landscape_image-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_landscape_image_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Landscape image floats in growing portrait half-vertical band."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_bwry-portrait-quadrant",
@@ -2129,11 +2113,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/landscape_image-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_landscape_image_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Landscape image floats in growing portrait half-vertical band."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-v2-portrait-quadrant",
@@ -2263,11 +2245,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/extreme_text-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_vertical_extreme_clamp"
-      ],
-      "assessment": "Functional layout; visible issue(s): Landscape half-vertical clips Habitat at 2 lines."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_png-landscape-quadrant",
@@ -2355,11 +2335,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/extreme_text-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_vertical_extreme_clamp"
-      ],
-      "assessment": "Functional layout; visible issue(s): Landscape half-vertical clips Habitat at 2 lines."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_bwry-landscape-quadrant",
