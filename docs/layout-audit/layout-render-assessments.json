@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "198faae",
+  "audited_commit": "554c864",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
