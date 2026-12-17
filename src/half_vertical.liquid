@@ -2,9 +2,7 @@
   {% if has_data and common_name %}
   <div class="flex flex--col gap--small h--full w--full w--max-full w--min-0">
     <div class="h--[34cqh] lg:h--[36cqh] portrait:h--[28cqh] md:portrait:h--[28cqh] lg:portrait:h--[30cqh] grow w--full w--min-0 flex flex--center p--1 border--h-10">
-      {% if image_url and image_url != "" %}
-      <img class="image image-dither image--contain w--full h--full" src="{{ image_url }}" alt="{{ common_name | escape }}">
-      {% endif %}
+      {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri %}
     </div>
 
     <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
