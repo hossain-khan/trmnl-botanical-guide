@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "6bd8300",
+  "audited_commit": "6548d44",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -96,18 +96,6 @@
     }
   },
   "findings": {
-    "portrait_half_horizontal_whitespace": {
-      "severity": "warning",
-      "title": "Portrait half-horizontal has small image band and spare space",
-      "description": "The half_horizontal slot remains wide in portrait (~460×350), but the layout stacks the image/placeholder in a 30% top band and centers the info block in the remaining 70%; the contained image is small and noticeable whitespace separates it from the text.",
-      "fix": "Keep a two-column row in portrait (for example grid col--span-4/8 or 3/9 with image left and info right), or let info flow from the top with a more compact image band; verify long_text, landscape_image, missing_image, and extreme_text."
-    },
-    "half_horizontal_truncation": {
-      "severity": "warning",
-      "title": "Fact values / notes ellipsized in half-horizontal",
-      "description": "The compact half-horizontal view clamps fact values and field notes to single lines in landscape (or 1-2 lines in portrait/v2), producing visible ellipses for region names, observations, plate numbers, and long notes.",
-      "fix": "Allow 2-line clamps for the most important facts, drop the low-priority field-notes line in the tightest landscape slot, or rebalance columns/QR width; verify wrap budget with long_text, dense, landscape_image, and extreme_text."
-    },
     "half_vertical_extreme_clamp": {
       "severity": "warning",
       "title": "Landscape half-vertical clips Habitat at 2 lines",
@@ -556,11 +544,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-og_png-portrait-half_vertical",
@@ -648,11 +634,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-og_bwry-portrait-half_vertical",
@@ -742,11 +726,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-v2-portrait-half_vertical",
@@ -832,11 +814,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-frame-portrait-half_vertical",
@@ -878,11 +858,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_png-landscape-half_vertical",
@@ -926,12 +904,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_png-portrait-half_vertical",
@@ -973,11 +948,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_bwry-landscape-half_vertical",
@@ -1021,12 +994,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_bwry-portrait-half_vertical",
@@ -1116,11 +1086,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-v2-portrait-half_vertical",
@@ -1206,11 +1174,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-frame-portrait-half_vertical",
@@ -1252,11 +1218,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_png-landscape-half_vertical",
@@ -1300,12 +1264,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_png-portrait-half_vertical",
@@ -1347,11 +1308,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_bwry-landscape-half_vertical",
@@ -1395,12 +1354,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_bwry-portrait-half_vertical",
@@ -1490,11 +1446,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-v2-portrait-half_vertical",
@@ -1580,11 +1534,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-frame-portrait-half_vertical",
@@ -1672,11 +1624,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-og_png-portrait-half_vertical",
@@ -1764,11 +1714,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-og_bwry-portrait-half_vertical",
@@ -1858,11 +1806,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-v2-portrait-half_vertical",
@@ -1948,11 +1894,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-frame-portrait-half_vertical",
@@ -1994,11 +1938,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_png-landscape-half_vertical",
@@ -2042,11 +1984,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_png-portrait-half_vertical",
@@ -2090,11 +2030,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_bwry-landscape-half_vertical",
@@ -2138,11 +2076,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_bwry-portrait-half_vertical",
@@ -2234,11 +2170,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-v2-portrait-half_vertical",
@@ -2326,11 +2260,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/landscape_image-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-frame-portrait-half_vertical",
@@ -2372,11 +2304,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_png-landscape-half_vertical",
@@ -2422,12 +2352,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_png-portrait-half_vertical",
@@ -2469,11 +2396,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_bwry-landscape-half_vertical",
@@ -2519,12 +2444,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-og_bwry-portrait-half_vertical",
@@ -2568,11 +2490,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-v2-landscape-half_vertical",
@@ -2616,12 +2536,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace",
-        "half_horizontal_truncation"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space; Fact values / notes ellipsized in half-horizontal."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-v2-portrait-half_vertical",
@@ -2707,11 +2624,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/extreme_text-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-frame-portrait-half_vertical",
@@ -2799,11 +2714,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/missing_image-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-og_png-portrait-half_vertical",
@@ -2891,11 +2804,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/missing_image-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-og_bwry-portrait-half_vertical",
@@ -2985,11 +2896,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/missing_image-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-v2-portrait-half_vertical",
@@ -3075,11 +2984,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/missing_image-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-frame-portrait-half_vertical",
@@ -3167,11 +3074,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sparse-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-og_png-portrait-half_vertical",
@@ -3259,11 +3164,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sparse-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-og_bwry-portrait-half_vertical",
@@ -3353,11 +3256,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sparse-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-v2-portrait-half_vertical",
@@ -3443,11 +3344,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sparse-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_horizontal_whitespace"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait half-horizontal has small image band and spare space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-frame-portrait-half_vertical",
