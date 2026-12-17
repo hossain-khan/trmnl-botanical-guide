@@ -18,7 +18,7 @@ custom_fields:
   name: About Botanical Field Guide
   field_type: author_bio
   category: art,life
-  description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your city via iNaturalist.
+  description: A quiet daily herbarium and mycology desk companion for botanists, foragers, and nature lovers. Classic Archive rotates daily through curated public-domain flora and fungi specimens (filterable by Botanical, Fungi, or All). Local Sightings surfaces research-grade plant and mushroom observations near your city via iNaturalist. Each plate includes common and Latin binomial names, family, region, habitat, season, field notes, and an optional QR code linking to the full species entry.
   github_url: https://github.com/hossain-khan/trmnl-botanical-guide
   learn_more_url: https://hossain-khan.github.io/trmnl-botanical-guide/
   email_address: trmnl@hossain.dev
