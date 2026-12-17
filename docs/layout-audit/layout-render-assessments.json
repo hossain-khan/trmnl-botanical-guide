@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "6548d44",
+  "audited_commit": "dd275ba",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -108,23 +108,11 @@
       "description": "In the landscape quadrant the extreme specimen title and Latin string clamp with ellipses (\"Meadow Crane's-bill of …\", \"Geranium pratense subsp. pr…\").",
       "fix": "Consider a smaller compact title scale or 3-line title allowance with Latin shortened/hidden in quadrant, or document quadrant as a deliberate minimal tier; verify 400×240 and TRMNL X quadrant."
     },
-    "portrait_full_vertical_gap": {
-      "severity": "warning",
-      "title": "Portrait full leaves large gap before footer",
-      "description": "Short-to-moderate content leaves a large empty band between field notes and the bottom-pinned source/QR footer on the tall portrait full view.",
-      "fix": "Group the footer closer to content, center the content stack inside the portrait info band, or use responsive spacing/type scaling to consume available height; verify minimal, sparse, missing_image, toggled, dense, and long_text."
-    },
     "portrait_half_vertical_landscape_image_gap": {
       "severity": "warning",
       "title": "Landscape image floats in growing portrait half-vertical band",
       "description": "The half-vertical plate panel uses grow to fill leftover height; with a 4:3 landscape photo the contained image is width-limited and centered inside a very tall panel, leaving large whitespace above and below the plate.",
       "fix": "Cap the portrait image band height (or avoid grow when extra height would not enlarge the plate), or crop safely with image--cover; verify landscape_image and portrait plate cases."
-    },
-    "v2_landscape_full_gap": {
-      "severity": "warning",
-      "title": "TRMNL X landscape full has large gap in info column",
-      "description": "On v2 landscape the full view is taller relative to its type scale; the info column stays anchored at the top while the footer sits at the bottom, leaving a large dead band in the middle.",
-      "fix": "Use lg: type/spacing tiers to fill the column more generously, distribute sections intentionally, or reduce the footer gap; verify v2 landscape full across short and long content."
     }
   },
   "renderings": [
@@ -531,11 +519,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-og_png-portrait-half_horizontal",
@@ -621,11 +607,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-og_bwry-portrait-half_horizontal",
@@ -667,11 +651,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-v2-landscape-half_horizontal",
@@ -713,11 +695,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short values fit cleanly; hierarchy, facts and notes are legible with no overflow or clipping."
     },
     {
       "id": "minimal-v2-portrait-half_horizontal",
@@ -891,11 +871,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_png-portrait-half_horizontal",
@@ -981,11 +959,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-og_bwry-portrait-half_horizontal",
@@ -1027,11 +1003,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_text-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-v2-landscape-half_horizontal",
@@ -1073,11 +1047,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Longer metadata and notes wrap or clamp cleanly without overflow or overlapping text."
     },
     {
       "id": "long_text-v2-portrait-half_horizontal",
@@ -1251,11 +1223,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dense-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_png-portrait-half_horizontal",
@@ -1341,11 +1311,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dense-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-og_bwry-portrait-half_horizontal",
@@ -1387,11 +1355,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/dense-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-v2-landscape-half_horizontal",
@@ -1433,11 +1399,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dense-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Local sighting payload with QR renders cleanly without overflow or clipping."
     },
     {
       "id": "dense-v2-portrait-half_horizontal",
@@ -1611,11 +1575,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-og_png-portrait-half_horizontal",
@@ -1701,11 +1663,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-og_bwry-portrait-half_horizontal",
@@ -1747,11 +1707,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-v2-landscape-half_horizontal",
@@ -1793,11 +1751,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "QR-disabled variant renders cleanly with balanced content and no missing-data artifacts."
     },
     {
       "id": "toggled-v2-portrait-half_horizontal",
@@ -1971,11 +1927,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/landscape_image-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_png-portrait-half_horizontal",
@@ -2063,11 +2017,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/landscape_image-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-og_bwry-portrait-half_horizontal",
@@ -2111,11 +2063,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/landscape_image-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-v2-landscape-half_horizontal",
@@ -2157,11 +2107,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/landscape_image-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Landscape image preserves its 4:3 aspect ratio via image--contain and fits the view cleanly."
     },
     {
       "id": "landscape_image-v2-portrait-half_horizontal",
@@ -2477,11 +2425,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/extreme_text-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Extreme length content wraps/clamps without overflow, cut text, or layout breakage."
     },
     {
       "id": "extreme_text-v2-landscape-half_horizontal",
@@ -2701,11 +2647,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/missing_image-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-og_png-portrait-half_horizontal",
@@ -2791,11 +2735,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/missing_image-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-og_bwry-portrait-half_horizontal",
@@ -2837,11 +2779,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/missing_image-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-v2-landscape-half_horizontal",
@@ -2883,11 +2823,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/missing_image-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Botanical placeholder icon and IMAGE UNAVAILABLE caption render cleanly in the plate area with complete metadata."
     },
     {
       "id": "missing_image-v2-portrait-half_horizontal",
@@ -3061,11 +2999,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sparse-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-og_png-portrait-half_horizontal",
@@ -3151,11 +3087,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sparse-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-og_bwry-portrait-half_horizontal",
@@ -3197,11 +3131,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/sparse-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2_landscape_full_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): TRMNL X landscape full has large gap in info column."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-v2-landscape-half_horizontal",
@@ -3243,11 +3175,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sparse-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_vertical_gap"
-      ],
-      "assessment": "Functional layout; visible issue(s): Portrait full leaves large gap before footer."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
     },
     {
       "id": "sparse-v2-portrait-half_horizontal",
