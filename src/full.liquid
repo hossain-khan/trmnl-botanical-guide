@@ -5,7 +5,8 @@
       {% render "specimen_image", image_url: image_url, common_name: common_name, placeholder_icon: placeholder_icon_data_uri, frame: is_frame %}
     </div>
 
-    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[49cqh] md:portrait:h--[49cqh] lg:portrait:h--[49cqh] flex flex--col {% if is_frame %}gap--large p--8{% else %}gap--small p--2 lg:p--4{% endif %} w--full w--max-full w--min-0">
+    <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[56cqh] md:portrait:h--[56cqh] lg:portrait:h--[56cqh] flex flex--col {% if is_frame %}gap--large p--8{% else %}gap--small lg:gap--medium p--2 lg:p--6{% endif %} w--full w--max-full w--min-0">
+      <div class="grow"></div>
       <div class="flex flex--row flex--between flex--center-y {% if is_frame %}gap--medium{% else %}gap--small{% endif %} w--full w--min-0">
         <div class="flex flex--row flex--center-y {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--min-0">
           <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %} label--inverted">{{ kingdom_label | default: "BOTANICAL • FLORA" | escape }}</span>
@@ -62,7 +63,6 @@
       {% endif %}
       {% endif %}
 
-      <div class="grow"></div>
 
       <div class="flex flex--row flex--between flex--center-y {% if is_frame %}gap--medium{% else %}gap--small{% endif %} w--full w--min-0">
         <div class="flex flex--col gap--none w--min-0 grow">
@@ -77,6 +77,7 @@
           {% render "qr_badge", url: source_url, frame: is_frame %}
         {% endif %}
       </div>
+      <div class="grow"></div>
     </div>
   </div>
   {% else %}
