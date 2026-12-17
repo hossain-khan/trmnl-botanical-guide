@@ -20,7 +20,8 @@ custom_fields:
   category: art,life
   description: Daily vintage botanical & mycological plates (zero-config Classic mode), or local seasonal sightings near your coordinates via iNaturalist. Recommended refresh interval is 1440 minutes (daily) for Classic mode or 360 minutes for Local mode.
   github_url: https://github.com/hossain-khan/trmnl-botanical-guide
-  learn_more_url: https://botany.trmnl.us/health
+  learn_more_url: https://hossain-khan.github.io/trmnl-botanical-guide/
+  email_address: trmnl@hossain.dev
 - keyname: mode
   field_type: select
   name: Display Mode
