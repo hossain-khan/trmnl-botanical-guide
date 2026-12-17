@@ -1,4 +1,11 @@
 <div class="layout layout--row gap--none">
+  {% assign quadrant_minimal = false %}
+  {% if common_name and common_name.size > 24 %}
+    {% assign quadrant_minimal = true %}
+  {% endif %}
+  {% if latin_name and latin_name != "" and latin_name.size > 28 %}
+    {% assign quadrant_minimal = true %}
+  {% endif %}
   {% if has_data and common_name %}
   <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--none h--full w--full w--min-0">
     <div class="col--span-6 portrait:col--span-12 h--full portrait:h--[36cqh] md:portrait:h--[36cqh] lg:portrait:h--[36cqh] w--full w--min-0 flex flex--center {% if is_frame %}p--4{% else %}p--1{% endif %}">
@@ -16,21 +23,21 @@
       </div>
 
       {% if is_frame %}
-      <span class="text--mega text--bold w--full w--max-full w--min-0" data-clamp="2" data-clamp-portrait="3">
+      <span class="text--mega text--bold w--full w--max-full w--min-0" data-clamp="{% if quadrant_minimal %}4{% else %}2{% endif %}" data-clamp-portrait="3">
         {{ common_name | escape }}
       </span>
       {% else %}
-      <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2" data-clamp-portrait="3">
+      <span class="title title--base lg:title--large w--full w--max-full w--min-0" data-clamp="{% if quadrant_minimal %}4{% else %}2{% endif %}" data-clamp-portrait="3">
         {{ common_name | escape }}
       </span>
       {% endif %}
       {% if latin_name and latin_name != "" %}
       {% if is_frame %}
-      <span class="text--xxlarge w--full w--max-full w--min-0" data-clamp="1" data-clamp-portrait="2">
+      <span class="text--xxlarge w--full w--max-full w--min-0{% if quadrant_minimal %} landscape:hidden{% endif %}" data-clamp="1" data-clamp-portrait="2">
         <em>{{ latin_name | escape }}</em>
       </span>
       {% else %}
-      <span class="description w--full w--max-full w--min-0" data-clamp="1" data-clamp-portrait="2">
+      <span class="description w--full w--max-full w--min-0{% if quadrant_minimal %} landscape:hidden{% endif %}" data-clamp="1" data-clamp-portrait="2">
         <em>{{ latin_name | escape }}</em>
       </span>
       {% endif %}
