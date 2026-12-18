@@ -10,7 +10,7 @@ This folder contains the persistent visual audit of every generated TRMNL layout
 
 Generator script: [`scripts/generate-layout-audit-report.py`](../../scripts/generate-layout-audit-report.py)
 
-The report currently covers **9 test scenarios × 4 devices × 2 orientations × 4 views = 288 renderings**, sourced from `tests/images/` (see `tests/LAYOUT_TESTS.md` for the visual gallery).
+The report currently covers **10 test scenarios × 4 devices × 2 orientations × 4 views = 320 renderings** (including `dark_mode`), sourced from `tests/images/` (see `tests/LAYOUT_TESTS.md` for the visual gallery).
 
 ---
 
@@ -36,7 +36,7 @@ The generator fails if `status` does not match this rule.
 
 - ❌ **Broken**: overflow outside the view slot, clipped glyphs without ellipsis, overlapping text, blank content area, missing required data, missing placeholder/alt visual.
 - ⚠️ **Warning**: visible ellipsis on important data where more space exists, under-scaled typography on large displays (especially Frame), awkward large whitespace, image/placeholder too small or floating in excess space, incomplete content tier.
-- ✅ **Pass**: expected truncation does not exist; visual hierarchy is balanced; image/placeholder, facts, notes and QR fallback all fit the view.
+- ✅ **Pass**: expected truncation does not exist; visual hierarchy is balanced; image/placeholder, facts, notes and QR fallback all fit the view; dark-mode contrast, inverted badges, title bar, and adaptive icons remain legible.
 
 ### Framework constraints for fixes
 
@@ -75,7 +75,7 @@ For each entry in `tests/images/` (or each scenario in `tests/LAYOUT_TESTS.md`):
    - placeholder display when `image_url` is missing (`missing_image`, `sparse`)
    - frame-specific under-scaling / excess whitespace
    - portrait layouts: image band, facts grid columns, footer placement
-   - dark mode/1-bit legibility (tests already assert dark mode for publishable recipe)
+   - dark mode/1-bit legibility and the `dark_mode` variation (inverted black background; verify white-on-black text, badges, title bar, adaptive icons, and QR contrast)
 3. Decide `pass` / `warning` / `broken` for **each rendering**.
 
 > Tip: compare against the previous assessment in `layout-render-assessments.json` to see which findings were resolved or introduced.

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "title": "Botanical & Fungi Field Guide — Layout Render Audit",
-  "updated_at": "2026-12-16",
-  "audited_commit": "e165943",
+  "updated_at": "2026-12-17",
+  "audited_commit": "b26b47a",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -93,6 +93,10 @@
     "sparse": {
       "label": "Sparse fields / no image",
       "description": "Minimal metadata, nil optional fields and no image."
+    },
+    "dark_mode": {
+      "label": "Dark mode (inverted palette)",
+      "description": "Default sample data rendered with dark_mode: true across all devices, palettes, orientations, and views to verify white-on-black contrast and inverted chrome."
     }
   },
   "findings": {},
@@ -3264,6 +3268,358 @@
       "status": "pass",
       "issue_ids": [],
       "assessment": "Sparse fields render with em-dash fallbacks and placeholder icon; no overflow or blank-screen problems."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL OG (1-bit)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL OG Color (color-4bwry)."
+    },
+    {
+      "id": "dark_mode-v2-landscape-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-portrait-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL X."
+    },
+    {
+      "id": "dark_mode-v2-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL X."
+    },
+    {
+      "id": "dark_mode-frame-landscape-full",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-portrait-full",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode full view renders crisp white-on-black with inverted BOTANICAL • FLORA badge, readable title, facts, field notes, QR badge, and title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode specimen name, facts, and QR badge stay legible white-on-black with an inverted title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode badge, title, facts, field notes, and source maintain crisp white-on-black contrast with an inverted title bar on TRMNL Frame (color-6a); the colour plate stays bright and intact."
+    },
+    {
+      "id": "dark_mode-frame-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Dark-mode plate, badge, name, family, and title bar center cleanly on black with legible contrast on TRMNL Frame (color-6a); the colour plate stays bright and intact."
     }
   ]
 }
